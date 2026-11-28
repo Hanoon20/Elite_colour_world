@@ -1,0 +1,762 @@
+[
+ {
+  "id": "demo-01",
+  "slug": "cordless-drill",
+  "name": "Cordless Drill Driver",
+  "brand": "Demo Brand A",
+  "category": "power-tools",
+  "subcategory": "Drills",
+  "sku": "DEMO-001",
+  "description": "This is a sample listing that shows how a cordless drill driver will appear in the Power Tools range. Replace it with your real product details.",
+  "images": [
+   "/images/products/cordless-drill-1.webp",
+   "/images/products/cordless-drill-2.webp",
+   "/images/products/cordless-drill-3.webp"
+  ],
+  "price": 26500,
+  "offerPrice": 23900,
+  "availability": "in-stock",
+  "specifications": [
+   {
+    "label": "Product type",
+    "value": "Drills"
+   },
+   {
+    "label": "Model",
+    "value": "To be added"
+   },
+   {
+    "label": "Size / capacity",
+    "value": "To be added"
+   }
+  ],
+  "features": [],
+  "featured": true,
+  "bestSeller": true,
+  "newArrival": false,
+  "popularity": 98,
+  "addedAt": "2026-10-02",
+  "tags": [
+   "drills",
+   "popular"
+  ],
+  "demo": true
+ },
+ {
+  "id": "demo-02",
+  "slug": "angle-grinder",
+  "name": "Angle Grinder",
+  "brand": "Demo Brand B",
+  "category": "power-tools",
+  "subcategory": "Grinders",
+  "sku": "DEMO-002",
+  "description": "This is a sample listing that shows how a angle grinder will appear in the Power Tools range. Replace it with your real product details.",
+  "images": [
+   "/images/products/angle-grinder-1.webp",
+   "/images/products/angle-grinder-2.webp",
+   "/images/products/angle-grinder-3.webp"
+  ],
+  "price": 14800,
+  "offerPrice": null,
+  "availability": "in-stock",
+  "specifications": [
+   {
+    "label": "Product type",
+    "value": "Grinders"
+   },
+   {
+    "label": "Model",
+    "value": "To be added"
+   },
+   {
+    "label": "Size / capacity",
+    "value": "To be added"
+   }
+  ],
+  "features": [],
+  "featured": true,
+  "bestSeller": true,
+  "newArrival": false,
+  "popularity": 91,
+  "addedAt": "2026-08-14",
+  "tags": [
+   "grinders"
+  ],
+  "demo": true
+ },
+ {
+  "id": "demo-03",
+  "slug": "claw-hammer",
+  "name": "Claw Hammer",
+  "brand": "Demo Brand A",
+  "category": "hand-tools",
+  "subcategory": "Hammers",
+  "sku": "DEMO-003",
+  "description": "This is a sample listing that shows how a claw hammer will appear in the Hand Tools range. Replace it with your real product details.",
+  "images": [
+   "/images/products/claw-hammer-1.webp",
+   "/images/products/claw-hammer-2.webp",
+   "/images/products/claw-hammer-3.webp"
+  ],
+  "price": 1650,
+  "offerPrice": null,
+  "availability": "in-stock",
+  "specifications": [
+   {
+    "label": "Product type",
+    "value": "Hammers"
+   },
+   {
+    "label": "Model",
+    "value": "To be added"
+   },
+   {
+    "label": "Size / capacity",
+    "value": "To be added"
+   }
+  ],
+  "features": [],
+  "featured": false,
+  "bestSeller": true,
+  "newArrival": false,
+  "popularity": 88,
+  "addedAt": "2026-05-20",
+  "tags": [
+   "hammers"
+  ],
+  "demo": true
+ },
+ {
+  "id": "demo-04",
+  "slug": "adjustable-wrench",
+  "name": "Adjustable Wrench",
+  "brand": "Demo Brand C",
+  "category": "hand-tools",
+  "subcategory": "Spanners & Wrenches",
+  "sku": "DEMO-004",
+  "description": "This is a sample listing that shows how a adjustable wrench will appear in the Hand Tools range. Replace it with your real product details.",
+  "images": [
+   "/images/products/adjustable-wrench-1.webp",
+   "/images/products/adjustable-wrench-2.webp",
+   "/images/products/adjustable-wrench-3.webp"
+  ],
+  "price": 2200,
+  "offerPrice": null,
+  "availability": "low-stock",
+  "specifications": [
+   {
+    "label": "Product type",
+    "value": "Spanners & Wrenches"
+   },
+   {
+    "label": "Model",
+    "value": "To be added"
+   },
+   {
+    "label": "Size / capacity",
+    "value": "To be added"
+   }
+  ],
+  "features": [],
+  "featured": false,
+  "bestSeller": false,
+  "newArrival": false,
+  "popularity": 54,
+  "addedAt": "2026-06-11",
+  "tags": [
+   "spanners & wrenches"
+  ],
+  "demo": true
+ },
+ {
+  "id": "demo-05",
+  "slug": "measuring-tape",
+  "name": "Measuring Tape",
+  "brand": "Demo Brand B",
+  "category": "hand-tools",
+  "subcategory": "Measuring",
+  "sku": "DEMO-005",
+  "description": "This is a sample listing that shows how a measuring tape will appear in the Hand Tools range. Replace it with your real product details.",
+  "images": [
+   "/images/products/measuring-tape-1.webp",
+   "/images/products/measuring-tape-2.webp",
+   "/images/products/measuring-tape-3.webp"
+  ],
+  "price": 850,
+  "offerPrice": 700,
+  "availability": "in-stock",
+  "specifications": [
+   {
+    "label": "Product type",
+    "value": "Measuring"
+   },
+   {
+    "label": "Model",
+    "value": "To be added"
+   },
+   {
+    "label": "Size / capacity",
+    "value": "To be added"
+   }
+  ],
+  "features": [],
+  "featured": false,
+  "bestSeller": false,
+  "newArrival": false,
+  "popularity": 77,
+  "addedAt": "2026-09-03",
+  "tags": [
+   "measuring",
+   "popular"
+  ],
+  "demo": true
+ },
+ {
+  "id": "demo-06",
+  "slug": "emulsion-paint",
+  "name": "Interior Emulsion Paint",
+  "brand": "Demo Brand C",
+  "category": "paints-painting-accessories",
+  "subcategory": "Wall Paints",
+  "sku": "DEMO-006",
+  "description": "This is a sample listing that shows how a interior emulsion paint will appear in the Paints & Painting Accessories range. Replace it with your real product details.",
+  "images": [
+   "/images/products/emulsion-paint-1.webp",
+   "/images/products/emulsion-paint-2.webp",
+   "/images/products/emulsion-paint-3.webp"
+  ],
+  "price": null,
+  "offerPrice": null,
+  "availability": "on-request",
+  "specifications": [
+   {
+    "label": "Product type",
+    "value": "Wall Paints"
+   },
+   {
+    "label": "Model",
+    "value": "To be added"
+   },
+   {
+    "label": "Size / capacity",
+    "value": "To be added"
+   }
+  ],
+  "features": [],
+  "featured": true,
+  "bestSeller": true,
+  "newArrival": false,
+  "popularity": 95,
+  "addedAt": "2026-10-18",
+  "tags": [
+   "wall paints"
+  ],
+  "demo": true
+ },
+ {
+  "id": "demo-07",
+  "slug": "paint-roller",
+  "name": "Paint Roller with Handle",
+  "brand": "Demo Brand C",
+  "category": "paints-painting-accessories",
+  "subcategory": "Painting Accessories",
+  "sku": "DEMO-007",
+  "description": "This is a sample listing that shows how a paint roller with handle will appear in the Paints & Painting Accessories range. Replace it with your real product details.",
+  "images": [
+   "/images/products/paint-roller-1.webp",
+   "/images/products/paint-roller-2.webp",
+   "/images/products/paint-roller-3.webp"
+  ],
+  "price": 1250,
+  "offerPrice": null,
+  "availability": "in-stock",
+  "specifications": [
+   {
+    "label": "Product type",
+    "value": "Painting Accessories"
+   },
+   {
+    "label": "Model",
+    "value": "To be added"
+   },
+   {
+    "label": "Size / capacity",
+    "value": "To be added"
+   }
+  ],
+  "features": [],
+  "featured": true,
+  "bestSeller": false,
+  "newArrival": false,
+  "popularity": 73,
+  "addedAt": "2026-07-09",
+  "tags": [
+   "painting accessories"
+  ],
+  "demo": true
+ },
+ {
+  "id": "demo-08",
+  "slug": "led-bulb",
+  "name": "LED Bulb",
+  "brand": "Demo Brand A",
+  "category": "electrical-lighting",
+  "subcategory": "Lighting",
+  "sku": "DEMO-008",
+  "description": "This is a sample listing that shows how a led bulb will appear in the Electrical & Lighting range. Replace it with your real product details.",
+  "images": [
+   "/images/products/led-bulb-1.webp",
+   "/images/products/led-bulb-2.webp",
+   "/images/products/led-bulb-3.webp"
+  ],
+  "price": 650,
+  "offerPrice": null,
+  "availability": "in-stock",
+  "specifications": [
+   {
+    "label": "Product type",
+    "value": "Lighting"
+   },
+   {
+    "label": "Model",
+    "value": "To be added"
+   },
+   {
+    "label": "Size / capacity",
+    "value": "To be added"
+   }
+  ],
+  "features": [],
+  "featured": true,
+  "bestSeller": true,
+  "newArrival": false,
+  "popularity": 86,
+  "addedAt": "2026-04-02",
+  "tags": [
+   "lighting",
+   "popular"
+  ],
+  "demo": true
+ },
+ {
+  "id": "demo-09",
+  "slug": "extension-socket",
+  "name": "Extension Socket",
+  "brand": "Demo Brand B",
+  "category": "electrical-lighting",
+  "subcategory": "Sockets & Extensions",
+  "sku": "DEMO-009",
+  "description": "This is a sample listing that shows how a extension socket will appear in the Electrical & Lighting range. Replace it with your real product details.",
+  "images": [
+   "/images/products/extension-socket-1.webp",
+   "/images/products/extension-socket-2.webp",
+   "/images/products/extension-socket-3.webp"
+  ],
+  "price": 3400,
+  "offerPrice": 2950,
+  "availability": "in-stock",
+  "specifications": [
+   {
+    "label": "Product type",
+    "value": "Sockets & Extensions"
+   },
+   {
+    "label": "Model",
+    "value": "To be added"
+   },
+   {
+    "label": "Size / capacity",
+    "value": "To be added"
+   }
+  ],
+  "features": [],
+  "featured": false,
+  "bestSeller": false,
+  "newArrival": true,
+  "popularity": 61,
+  "addedAt": "2026-11-05",
+  "tags": [
+   "sockets & extensions"
+  ],
+  "demo": true
+ },
+ {
+  "id": "demo-10",
+  "slug": "basin-mixer-tap",
+  "name": "Basin Mixer Tap",
+  "brand": "Demo Brand A",
+  "category": "plumbing-sanitary",
+  "subcategory": "Taps & Mixers",
+  "sku": "DEMO-010",
+  "description": "This is a sample listing that shows how a basin mixer tap will appear in the Plumbing & Sanitary range. Replace it with your real product details.",
+  "images": [
+   "/images/products/basin-mixer-tap-1.webp",
+   "/images/products/basin-mixer-tap-2.webp",
+   "/images/products/basin-mixer-tap-3.webp"
+  ],
+  "price": 9800,
+  "offerPrice": null,
+  "availability": "in-stock",
+  "specifications": [
+   {
+    "label": "Product type",
+    "value": "Taps & Mixers"
+   },
+   {
+    "label": "Model",
+    "value": "To be added"
+   },
+   {
+    "label": "Size / capacity",
+    "value": "To be added"
+   }
+  ],
+  "features": [],
+  "featured": true,
+  "bestSeller": false,
+  "newArrival": true,
+  "popularity": 67,
+  "addedAt": "2026-11-12",
+  "tags": [
+   "taps & mixers"
+  ],
+  "demo": true
+ },
+ {
+  "id": "demo-11",
+  "slug": "pvc-fittings",
+  "name": "PVC Pipes & Fittings",
+  "brand": "Demo Brand C",
+  "category": "plumbing-sanitary",
+  "subcategory": "Pipes & Fittings",
+  "sku": "DEMO-011",
+  "description": "This is a sample listing that shows how a pvc pipes & fittings will appear in the Plumbing & Sanitary range. Replace it with your real product details.",
+  "images": [
+   "/images/products/pvc-fittings-1.webp",
+   "/images/products/pvc-fittings-2.webp",
+   "/images/products/pvc-fittings-3.webp"
+  ],
+  "price": null,
+  "offerPrice": null,
+  "availability": "on-request",
+  "specifications": [
+   {
+    "label": "Product type",
+    "value": "Pipes & Fittings"
+   },
+   {
+    "label": "Model",
+    "value": "To be added"
+   },
+   {
+    "label": "Size / capacity",
+    "value": "To be added"
+   }
+  ],
+  "features": [],
+  "featured": false,
+  "bestSeller": false,
+  "newArrival": false,
+  "popularity": 70,
+  "addedAt": "2026-03-15",
+  "tags": [
+   "pipes & fittings"
+  ],
+  "demo": true
+ },
+ {
+  "id": "demo-12",
+  "slug": "aluminium-profiles",
+  "name": "Aluminium Profile Sections",
+  "brand": "Demo Brand B",
+  "category": "aluminium-building-materials",
+  "subcategory": "Aluminium",
+  "sku": "DEMO-012",
+  "description": "This is a sample listing that shows how a aluminium profile sections will appear in the Aluminium & Building Materials range. Replace it with your real product details.",
+  "images": [
+   "/images/products/aluminium-profiles-1.webp",
+   "/images/products/aluminium-profiles-2.webp",
+   "/images/products/aluminium-profiles-3.webp"
+  ],
+  "price": null,
+  "offerPrice": null,
+  "availability": "on-request",
+  "specifications": [
+   {
+    "label": "Product type",
+    "value": "Aluminium"
+   },
+   {
+    "label": "Model",
+    "value": "To be added"
+   },
+   {
+    "label": "Size / capacity",
+    "value": "To be added"
+   }
+  ],
+  "features": [],
+  "featured": false,
+  "bestSeller": false,
+  "newArrival": true,
+  "popularity": 45,
+  "addedAt": "2026-11-18",
+  "tags": [
+   "aluminium"
+  ],
+  "demo": true
+ },
+ {
+  "id": "demo-13",
+  "slug": "cement-bag",
+  "name": "General Purpose Cement",
+  "brand": "Demo Brand C",
+  "category": "aluminium-building-materials",
+  "subcategory": "Cement",
+  "sku": "DEMO-013",
+  "description": "This is a sample listing that shows how a general purpose cement will appear in the Aluminium & Building Materials range. Replace it with your real product details.",
+  "images": [
+   "/images/products/cement-bag-1.webp",
+   "/images/products/cement-bag-2.webp",
+   "/images/products/cement-bag-3.webp"
+  ],
+  "price": null,
+  "offerPrice": null,
+  "availability": "on-request",
+  "specifications": [
+   {
+    "label": "Product type",
+    "value": "Cement"
+   },
+   {
+    "label": "Model",
+    "value": "To be added"
+   },
+   {
+    "label": "Size / capacity",
+    "value": "To be added"
+   }
+  ],
+  "features": [],
+  "featured": false,
+  "bestSeller": true,
+  "newArrival": false,
+  "popularity": 83,
+  "addedAt": "2026-02-10",
+  "tags": [
+   "cement"
+  ],
+  "demo": true
+ },
+ {
+  "id": "demo-14",
+  "slug": "spray-gun",
+  "name": "Gravity Feed Spray Gun",
+  "brand": "Demo Brand B",
+  "category": "automotive-paints-accessories",
+  "subcategory": "Spray Equipment",
+  "sku": "DEMO-014",
+  "description": "This is a sample listing that shows how a gravity feed spray gun will appear in the Automotive Paints & Accessories range. Replace it with your real product details.",
+  "images": [
+   "/images/products/spray-gun-1.webp",
+   "/images/products/spray-gun-2.webp",
+   "/images/products/spray-gun-3.webp"
+  ],
+  "price": 11500,
+  "offerPrice": null,
+  "availability": "low-stock",
+  "specifications": [
+   {
+    "label": "Product type",
+    "value": "Spray Equipment"
+   },
+   {
+    "label": "Model",
+    "value": "To be added"
+   },
+   {
+    "label": "Size / capacity",
+    "value": "To be added"
+   }
+  ],
+  "features": [],
+  "featured": true,
+  "bestSeller": false,
+  "newArrival": true,
+  "popularity": 58,
+  "addedAt": "2026-11-01",
+  "tags": [
+   "spray equipment"
+  ],
+  "demo": true
+ },
+ {
+  "id": "demo-15",
+  "slug": "spray-paint-can",
+  "name": "Aerosol Spray Paint",
+  "brand": "Demo Brand A",
+  "category": "automotive-paints-accessories",
+  "subcategory": "Spray Paints",
+  "sku": "DEMO-015",
+  "description": "This is a sample listing that shows how a aerosol spray paint will appear in the Automotive Paints & Accessories range. Replace it with your real product details.",
+  "images": [
+   "/images/products/spray-paint-can-1.webp",
+   "/images/products/spray-paint-can-2.webp",
+   "/images/products/spray-paint-can-3.webp"
+  ],
+  "price": 950,
+  "offerPrice": null,
+  "availability": "in-stock",
+  "specifications": [
+   {
+    "label": "Product type",
+    "value": "Spray Paints"
+   },
+   {
+    "label": "Model",
+    "value": "To be added"
+   },
+   {
+    "label": "Size / capacity",
+    "value": "To be added"
+   }
+  ],
+  "features": [],
+  "featured": false,
+  "bestSeller": false,
+  "newArrival": false,
+  "popularity": 75,
+  "addedAt": "2026-09-22",
+  "tags": [
+   "spray paints",
+   "popular"
+  ],
+  "demo": true
+ },
+ {
+  "id": "demo-16",
+  "slug": "brass-padlock",
+  "name": "Brass Padlock",
+  "brand": "Demo Brand C",
+  "category": "general-hardware",
+  "subcategory": "Locks & Security",
+  "sku": "DEMO-016",
+  "description": "This is a sample listing that shows how a brass padlock will appear in the General Hardware range. Replace it with your real product details.",
+  "images": [
+   "/images/products/brass-padlock-1.webp",
+   "/images/products/brass-padlock-2.webp",
+   "/images/products/brass-padlock-3.webp"
+  ],
+  "price": 1900,
+  "offerPrice": null,
+  "availability": "out-of-stock",
+  "specifications": [
+   {
+    "label": "Product type",
+    "value": "Locks & Security"
+   },
+   {
+    "label": "Model",
+    "value": "To be added"
+   },
+   {
+    "label": "Size / capacity",
+    "value": "To be added"
+   }
+  ],
+  "features": [],
+  "featured": false,
+  "bestSeller": false,
+  "newArrival": false,
+  "popularity": 49,
+  "addedAt": "2026-01-25",
+  "tags": [
+   "locks & security"
+  ],
+  "demo": true
+ },
+ {
+  "id": "demo-17",
+  "slug": "tool-box",
+  "name": "Portable Tool Box",
+  "brand": "Demo Brand A",
+  "category": "general-hardware",
+  "subcategory": "Tool Storage",
+  "sku": "DEMO-017",
+  "description": "This is a sample listing that shows how a portable tool box will appear in the General Hardware range. Replace it with your real product details.",
+  "images": [
+   "/images/products/tool-box-1.webp",
+   "/images/products/tool-box-2.webp",
+   "/images/products/tool-box-3.webp"
+  ],
+  "price": 5600,
+  "offerPrice": 4900,
+  "availability": "in-stock",
+  "specifications": [
+   {
+    "label": "Product type",
+    "value": "Tool Storage"
+   },
+   {
+    "label": "Model",
+    "value": "To be added"
+   },
+   {
+    "label": "Size / capacity",
+    "value": "To be added"
+   }
+  ],
+  "features": [],
+  "featured": true,
+  "bestSeller": false,
+  "newArrival": false,
+  "popularity": 64,
+  "addedAt": "2026-10-27",
+  "tags": [
+   "tool storage"
+  ],
+  "demo": true
+ },
+ {
+  "id": "demo-18",
+  "slug": "safety-helmet",
+  "name": "Safety Helmet",
+  "brand": "Demo Brand B",
+  "category": "general-hardware",
+  "subcategory": "Safety Gear",
+  "sku": "DEMO-018",
+  "description": "This is a sample listing that shows how a safety helmet will appear in the General Hardware range. Replace it with your real product details.",
+  "images": [
+   "/images/products/safety-helmet-1.webp",
+   "/images/products/safety-helmet-2.webp",
+   "/images/products/safety-helmet-3.webp"
+  ],
+  "price": 1450,
+  "offerPrice": null,
+  "availability": "in-stock",
+  "specifications": [
+   {
+    "label": "Product type",
+    "value": "Safety Gear"
+   },
+   {
+    "label": "Model",
+    "value": "To be added"
+   },
+   {
+    "label": "Size / capacity",
+    "value": "To be added"
+   }
+  ],
+  "features": [],
+  "featured": false,
+  "bestSeller": false,
+  "newArrival": true,
+  "popularity": 52,
+  "addedAt": "2026-11-20",
+  "tags": [
+   "safety gear"
+  ],
+  "demo": true
+ }
+]

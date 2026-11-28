@@ -1,0 +1,23 @@
+{
+  "name": "Elite Colour World",
+  "tagline": "Quality tools. Reliable solutions.",
+  "description": "Hardware, paints, power tools, electrical, plumbing and building materials from Elite Colour World, No 246 Mannar Road, Puttalam. Order inquiries on WhatsApp.",
+  "siteUrl": "",
+  "whatsapp": "94771519660",
+  "phone": "+94771519660",
+  "phoneDisplay": "077 151 9660",
+  "email": "",
+  "address": { "street": "No 246, Mannar Road", "city": "Puttalam", "country": "Sri Lanka", "countryCode": "LK" },
+  "mapsUrl": "",
+  "facebook": "",
+  "instagram": "",
+  "hours": [],
+  "announcements": ["Quality tools. Reliable solutions.", "Discover our latest products.", "Send your order request on WhatsApp."],
+  "promotion": {
+    "enabled": true,
+    "title": "Ask us about current offers",
+    "text": "Planning a build, a repaint or a workshop upgrade? Send us your list on WhatsApp and ask which offers apply.",
+    "cta": "Ask about offers",
+    "message": "Hello Elite Colour World,\n\nPlease tell me about your current offers.\n\nThank you."
+  }
+}

@@ -1,0 +1,111 @@
+[
+ {
+  "slug": "power-tools",
+  "name": "Power Tools",
+  "image": "/images/categories/power-tools.webp",
+  "summary": "Drills, grinders and saws for faster work.",
+  "keywords": [
+   "drill",
+   "grinder",
+   "cordless",
+   "machine",
+   "saw"
+  ]
+ },
+ {
+  "slug": "hand-tools",
+  "name": "Hand Tools",
+  "image": "/images/categories/hand-tools.webp",
+  "summary": "Hammers, spanners, tapes and everyday essentials.",
+  "keywords": [
+   "hammer",
+   "wrench",
+   "spanner",
+   "screwdriver",
+   "tape"
+  ]
+ },
+ {
+  "slug": "paints-painting-accessories",
+  "name": "Paints & Painting Accessories",
+  "image": "/images/categories/paints.webp",
+  "summary": "Wall paints, rollers, brushes and finishing supplies.",
+  "keywords": [
+   "paint",
+   "emulsion",
+   "roller",
+   "brush",
+   "colour"
+  ]
+ },
+ {
+  "slug": "electrical-lighting",
+  "name": "Electrical & Lighting",
+  "image": "/images/categories/electrical.webp",
+  "summary": "Bulbs, sockets, switches and wiring accessories.",
+  "keywords": [
+   "bulb",
+   "light",
+   "socket",
+   "switch",
+   "wire",
+   "cable"
+  ]
+ },
+ {
+  "slug": "plumbing-sanitary",
+  "name": "Plumbing & Sanitary",
+  "image": "/images/categories/plumbing.webp",
+  "summary": "Taps, pipes, fittings and bathroom hardware.",
+  "keywords": [
+   "tap",
+   "pipe",
+   "pvc",
+   "fitting",
+   "bathroom",
+   "water"
+  ]
+ },
+ {
+  "slug": "aluminium-building-materials",
+  "name": "Aluminium & Building Materials",
+  "image": "/images/categories/building.webp",
+  "summary": "Profiles, cement and materials for construction.",
+  "keywords": [
+   "aluminium",
+   "cement",
+   "profile",
+   "construction",
+   "brick"
+  ]
+ },
+ {
+  "slug": "automotive-paints-accessories",
+  "name": "Automotive Paints & Accessories",
+  "image": "/images/categories/automotive.webp",
+  "summary": "Spray equipment and vehicle refinishing supplies.",
+  "keywords": [
+   "car",
+   "vehicle",
+   "spray",
+   "gun",
+   "auto",
+   "paint"
+  ]
+ },
+ {
+  "slug": "general-hardware",
+  "name": "General Hardware",
+  "image": "/images/categories/hardware.webp",
+  "summary": "Locks, storage, safety gear and fixings.",
+  "keywords": [
+   "lock",
+   "padlock",
+   "toolbox",
+   "helmet",
+   "safety",
+   "screw",
+   "nail"
+  ]
+ }
+]
