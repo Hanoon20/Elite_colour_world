@@ -7,6 +7,22 @@
 
 # Each route has its own HTML file; unknown addresses get dist/404.html with a 404 status automatically.
 
+# admin app screens and products added after the last deploy are handled by the app itself
+[[redirects]]
+  from = "/admin/*"
+  to = "/admin.html"
+  status = 200
+
+[[redirects]]
+  from = "/products/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/admin-sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
 [[headers]]
   for = "/assets/*"
   [headers.values]

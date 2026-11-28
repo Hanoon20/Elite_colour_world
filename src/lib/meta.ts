@@ -1,3 +1,4 @@
+import { absolute } from './docs.ts';
 // Page titles, descriptions and structured data. Used by the app AND by scripts/postbuild.ts.
 import type { Category, Product, Site } from '../types.ts';
 import { effectivePrice } from './format.ts';
@@ -39,7 +40,7 @@ export function productMeta(s: Site, p: Product, c: Category | undefined, base: 
   const ld: object[] = [crumbs(base, [['Home', '/'], ['Products', '/products'], [p.name, path]])];
   // Product data is only published for real inventory.
   if (!p.demo) ld.push({
-    '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.description, image: p.images.map((i) => base + i),
+    '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.description, image: p.images.map((i) => absolute(base, i)),
     brand: { '@type': 'Brand', name: p.brand }, ...(p.sku && { sku: p.sku }),
     ...(price != null && { offers: { '@type': 'Offer', price, priceCurrency: 'LKR', url: base + path,
       ...(p.availability !== 'on-request' && { availability: `https://schema.org/${{ 'in-stock': 'InStock', 'low-stock': 'LimitedAvailability', 'out-of-stock': 'OutOfStock' }[p.availability]}` }) } }),

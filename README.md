@@ -1,7 +1,8 @@
 # Elite Colour World website
 
-React + TypeScript + Vite. Static front end with WhatsApp ordering. No backend, database, admin panel or payments yet.
-Next phase: database and admin panel.
+React + TypeScript + Vite. Website with WhatsApp ordering, plus an installable mobile admin app at `/admin`. No payments.
+The database (Supabase) is optional: until it is connected the admin app runs in demo mode and saves in that browser only.
+Setup: `docs/ADMIN_SETUP.md`.
 
 ## Run
 
@@ -27,6 +28,11 @@ Needs Node 22.18 or newer.
 Empty values (hours, Facebook, Instagram, email) are hidden on the site.
 Hours format: `"hours": [{ "days": "...", "time": "..." }]`.
 
+## Saved content
+
+`src/lib/docs.ts` merges records saved by the admin app over the bundled JSON. `scripts/sync.ts` copies the database into each build;
+the website also reads it live. Database rules are in `supabase/schema.sql`.
+
 ## Demo products
 
 All products shipped here have `"demo": true`. Names, brands, prices, stock and images are samples.
@@ -48,6 +54,7 @@ automatically. For drag-and-drop or a custom domain, set `siteUrl` in `site.json
 ## Structure
 
     src/data        content and the single data access point (catalog.tsx)
+    src/admin       admin app
     src/lib         filtering, search, WhatsApp messages, page meta
     src/context     inquiry list and overlays
     src/components  header, footer, product card, overlays
@@ -58,4 +65,4 @@ automatically. For drag-and-drop or a custom domain, set `siteUrl` in `site.json
 
 ## Images
 
-Current product and hero images are 3D renders made for this demo. They are not photos of real stock.
+Current product and category images are 3D renders made for this demo. They are not photos of real stock. The hero shows the logo emblem (`public/brand/mark-large.webp`) until real photos are uploaded.

@@ -4,12 +4,13 @@
   "description": "Elite Colour World website",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build && node scripts/postbuild.ts",
+    "build": "node scripts/sync.ts && tsc && vite build && node scripts/postbuild.ts",
     "preview": "vite preview",
     "test": "node --test tests/*.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.0",
+    "@supabase/supabase-js": "^2.119.2",
     "framer-motion": "^14.14.0",
     "lucide-react": "^1.83.0",
     "react": "^19.3.1",

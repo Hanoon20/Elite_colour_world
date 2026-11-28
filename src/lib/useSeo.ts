@@ -1,3 +1,4 @@
+import { absolute } from './docs.ts';
 import { useEffect } from 'react';
 import type { PageMeta } from './meta.ts';
 import { site } from '../data/catalog.tsx';
@@ -21,7 +22,7 @@ export function useSeo(m: PageMeta) {
     meta('property', 'og:title', m.title);
     meta('property', 'og:description', m.description);
     meta('property', 'og:url', url);
-    meta('property', 'og:image', base + (m.image ?? '/og-image.jpg'));
+    meta('property', 'og:image', absolute(base, m.image ?? '/og-image.jpg'));
     upsert('link[rel="canonical"]', () => { const l = document.createElement('link'); l.rel = 'canonical'; return l; }, 'href', url);
     document.getElementById('page-ld')?.remove();
     if (m.jsonLd?.length) {

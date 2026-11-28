@@ -1,8 +1,8 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { Link } from 'react-router';
 import { AnimatePresence, m } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
-import { site, useCatalog } from '../data/catalog.tsx';
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Star } from 'lucide-react';
+import { mapsLink, site, useCatalog } from '../data/catalog.tsx';
 import { brandSlug, sortProducts } from '../lib/catalog.ts';
 import { productMessage } from '../lib/whatsapp.ts';
 import type { Brand } from '../types.ts';
@@ -32,12 +32,14 @@ export function Categories() {
 
 export function Featured() {
   const { products } = useCatalog();
-  const list = sortProducts(products.filter((p) => p.featured), 'featured').slice(0, 8);
+  const picked = products.filter((p) => p.featured);
+  // nothing marked as featured yet: show the newest products instead of an empty home page
+  const list = (picked.length ? sortProducts(picked, 'featured') : sortProducts(products, 'newest')).slice(0, 8);
   if (!list.length) return null;
   return (
     <section className="section light">
       <div className="wrap">
-        <SectionHead title="Featured products" text="A closer look at selected tools and supplies." action={<Link className="btn btn-dark" to="/products">View all products<ArrowRight size={18} aria-hidden /></Link>} />
+        <SectionHead title={picked.length ? 'Featured products' : 'Latest products'} text="A closer look at selected tools and supplies." action={<Link className="btn btn-dark" to="/products">View all products<ArrowRight size={18} aria-hidden /></Link>} />
         <DemoNotice />
         <div className="grid">{list.map((p) => <ProductCard key={p.id} product={p} tilt />)}</div>
       </div>
@@ -76,8 +78,8 @@ export function BrandWall({ brands }: { brands: Brand[] }) {
   return (
     <ul className="brand-wall">{brands.map((b) => {
       const n = products.filter((p) => brandSlug(p.brand) === b.slug).length;
-      const body = <><strong>{b.name}</strong><span>{n ? `View ${n} product${n > 1 ? 's' : ''}` : 'Ask about availability'}<ArrowUpRight size={16} aria-hidden /></span></>;
-      return <li key={b.slug}>{n ? <Link to={`/products?brand=${b.slug}`}>{body}</Link>
+      const body = <>{b.logo ? <img className="brand-logo" src={b.logo} alt={b.name} loading="lazy" /> : <strong>{b.name}</strong>}<span>{n ? `View ${n} product${n > 1 ? 's' : ''}` : 'Ask about availability'}<ArrowUpRight size={16} aria-hidden /></span></>;
+      return <li key={b.slug} className={b.logo ? 'has-logo' : undefined}>{n ? <Link to={`/products?brand=${b.slug}`}>{body}</Link>
         : <WhatsAppButton className="brand-ask" message={`Hello Elite Colour World,\n\nWhich ${b.name} products do you have available?\n\nThank you.`}>{body}</WhatsAppButton>}</li>;
     })}</ul>
   );
@@ -85,11 +87,39 @@ export function BrandWall({ brands }: { brands: Brand[] }) {
 
 export function Brands() {
   const { showcaseBrands } = useCatalog();
+  const partners = showcaseBrands.filter((b) => b.partner), others = showcaseBrands.filter((b) => !b.partner);
+  if (!showcaseBrands.length) return null;
   return (
     <section className="section white">
       <div className="wrap">
-        <SectionHead title="Brands you can ask for" text="Tell us the brand you prefer and we will confirm what is available." action={<Link className="btn btn-dark" to="/brands">All brands</Link>} />
-        <BrandWall brands={showcaseBrands} />
+        <SectionHead title={partners.length ? 'Brands we collaborate with' : 'Brands you can ask for'}
+          text={partners.length ? 'Ask us what is available from each brand today.' : 'Tell us the brand you prefer and we will confirm what is available.'}
+          action={<Link className="btn btn-dark" to="/brands">All brands</Link>} />
+        <BrandWall brands={partners.length ? partners : others} />
+        {partners.length > 0 && others.length > 0 && <><div className="section-head sub"><h3>More brands you can ask for</h3></div><BrandWall brands={others} /></>}
+      </div>
+    </section>
+  );
+}
+
+const Stars = ({ rating }: { rating: number }) => (
+  <span className="stars" role="img" aria-label={`${rating} out of 5 stars`}>{[1, 2, 3, 4, 5].map((n) => <Star key={n} size={18} aria-hidden fill={n <= Math.round(rating) ? 'currentColor' : 'none'} />)}</span>
+);
+
+/** Shows only reviews the shop has copied from its Google profile. Never add sample reviews. */
+export function Reviews() {
+  const { reviews } = useCatalog();
+  const { reviewUrl, rating, count } = site.google;
+  return (
+    <section className="section light" id="reviews">
+      <div className="wrap">
+        <SectionHead title="Reviews on Google" text={reviews.length ? 'What customers have written about us.' : 'Bought from us? Share your experience on Google.'}
+          action={<a className="btn btn-dark" href={reviewUrl || mapsLink} target="_blank" rel="noopener noreferrer">{reviewUrl ? 'Read and write reviews' : 'Find us on Google'}<ArrowUpRight size={18} aria-hidden /></a>} />
+        {rating != null && <p className="review-score"><Stars rating={rating} />{rating} out of 5{count ? ` from ${count} Google reviews` : ' on Google'}</p>}
+        {reviews.length > 0 && <ul className="reviews">{reviews.slice(0, 6).map((r) => (
+          <li key={r.id}><Stars rating={r.rating} /><blockquote>{r.text}</blockquote>
+            <footer><strong>{r.author}</strong>Google review{r.date && `, ${new Date(r.date).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}`}</footer></li>
+        ))}</ul>}
       </div>
     </section>
   );

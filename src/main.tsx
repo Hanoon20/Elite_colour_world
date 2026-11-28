@@ -14,6 +14,8 @@ import { AnnouncementBar, Header } from './components/Header.tsx';
 import { Footer } from './components/Footer.tsx';
 import { Overlays } from './components/Overlays.tsx';
 import Home from './pages/Home.tsx';
+import { loadLive } from './data/live.ts';
+import { captureInstall } from './admin/install.ts';
 
 const Loader = () => <div className="loader" role="status"><span className="sr-only">Loading</span></div>;
 
@@ -50,6 +52,8 @@ const info = () => import('./pages/Info.tsx');
 const catalog = () => import('./pages/Catalog.tsx');
 
 const router = createBrowserRouter([{
+  path: '/admin/*', lazy: page(() => import('./admin/Admin.tsx'), 'default'), HydrateFallback: Loader, errorElement: <Crash />,
+}, {
   path: '/', Component: Root, errorElement: <Crash />, HydrateFallback: Loader,
   children: [
     { index: true, Component: Home },
@@ -64,4 +68,6 @@ const router = createBrowserRouter([{
   ],
 }]);
 
-createRoot(document.getElementById('root')!).render(<StrictMode><RouterProvider router={router} /></StrictMode>);
+const render = () => createRoot(document.getElementById('root')!).render(<StrictMode><RouterProvider router={router} /></StrictMode>);
+// the website waits briefly for the latest content; the admin app loads its own
+if (/^\/admin(\/|$)/.test(window.location.pathname)) { captureInstall(); render(); } else loadLive().finally(render);
