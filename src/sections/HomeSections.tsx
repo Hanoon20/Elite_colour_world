@@ -1,7 +1,7 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { Link } from 'react-router';
 import { AnimatePresence, m } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, BadgeCheck, Boxes, ChevronLeft, ChevronRight, ListPlus, MessageCircle, MessagesSquare, PenLine, Percent, Search, Star, Store } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Percent, Star } from 'lucide-react';
 import { mapsLink, shopOn, site, useCatalog } from '../data/catalog.tsx';
 import { brandSlug, sortProducts } from '../lib/catalog.ts';
 import { productMessage, waLink } from '../lib/whatsapp.ts';
@@ -147,21 +147,23 @@ export function Promo({ link = true }: { link?: boolean }) {
   );
 }
 
-/** The real ordering flow of this site, in the order a customer goes through it. */
+/** 3D icons from Microsoft Fluent Emoji (MIT licence, see public/images/icons/LICENSE.txt). */
+const Emoji = ({ name }: { name: string }) => <img src={`/images/icons/${name}.webp`} alt="" width={192} height={192} loading="lazy" decoding="async" />;
+
+/** The ordering flow of this site, in the order a customer goes through it. */
 const STEPS = [
-  { title: 'Find products', text: 'Search or browse by category.', Icon: Search },
-  { title: 'Add to your list', text: 'Pick items and set quantities.', Icon: ListPlus },
-  { title: 'Add your details', text: 'Your name and a note, if you like.', Icon: PenLine },
-  { title: 'Send on WhatsApp', text: 'One message with your whole list.', Icon: MessageCircle },
-  { title: 'We confirm', text: 'Price, stock and delivery details.', Icon: BadgeCheck },
+  { title: 'Find Products', text: 'Browse our collection and find the products you need.', icon: 'find' },
+  { title: 'Add to Your List', text: 'Select your products and specify the quantity for each item.', icon: 'list' },
+  { title: 'Add Your Details & Submit', text: 'Enter your contact details and send your order request conveniently via WhatsApp.', icon: 'send' },
+  { title: 'We Confirm & Deliver', text: 'We’ll confirm availability, pricing and delivery details, then arrange your order.', icon: 'deliver' },
 ];
 export function HowToOrder() {
   return (
     <section className="section white">
       <div className="wrap">
         <SectionHead title="How to order" text="No account and no online payment." />
-        <ol className="steps">{STEPS.map(({ title, text, Icon }, i) => (
-          <li key={title}><Reveal delay={i * 0.07}><span aria-hidden><Icon size={28} /></span><h3>{i + 1}. {title}</h3><p>{text}</p></Reveal></li>
+        <ol className="steps">{STEPS.map(({ title, text, icon }, i) => (
+          <li key={title}><Reveal delay={i * 0.07}><span><Emoji name={icon} /></span><h3>{i + 1}. {title}</h3><p>{text}</p></Reveal></li>
         ))}</ol>
       </div>
     </section>
@@ -169,19 +171,18 @@ export function HowToOrder() {
 }
 
 const REASONS = [
-  { title: 'Wide selection', text: 'Tools, paints, electrical, plumbing and building materials in one place.', Icon: Boxes },
-  { title: 'Easy ordering', text: 'Pick products, set quantities and send one WhatsApp message.', Icon: MessageCircle },
-  { title: 'Help choosing', text: 'Describe the job. We will help you find what suits it.', Icon: MessagesSquare },
-  { title: 'A store you can visit', text: `Find us at ${site.address.street}, ${site.address.city}.`, Icon: Store },
+  { title: 'Expert Staff to Assist You', text: 'Friendly and knowledgeable staff to help you find the right products for every project.', icon: 'staff' },
+  { title: 'Quality Products You Can Trust', text: 'Carefully selected products from trusted brands to deliver reliability and value.', icon: 'quality' },
+  { title: 'Competitive Prices', text: 'Great value and competitive pricing to meet your budget and project needs.', icon: 'price' },
+  { title: 'Everything Under One Roof', text: 'Paints, tools, hardware and building essentials all in one convenient place.', icon: 'store' },
 ];
 export function WhyElite() {
-  const reasons = shopOn() ? REASONS : REASONS.map((r) => (r.title === 'Easy ordering' ? { ...r, title: 'Easy to reach', text: 'Call, visit or send us one WhatsApp message.' } : r));
   return (
     <section className="section light">
       <div className="wrap">
-        <SectionHead title="Why Elite Colour World" text={shopOn() ? 'A hardware store that makes choosing and ordering simple.' : 'A hardware store that is easy to visit and easy to ask.'} />
-        <ul className="why">{reasons.map(({ title, text, Icon }) => (
-          <li key={title}><Icon size={34} strokeWidth={1.7} aria-hidden /><div><h3>{title}</h3><p>{text}</p></div></li>
+        <SectionHead title="Why Choose Elite Colour World" />
+        <ul className="why">{REASONS.map(({ title, text, icon }) => (
+          <li key={title}><Emoji name={icon} /><div><h3>{title}</h3><p>{text}</p></div></li>
         ))}</ul>
       </div>
     </section>

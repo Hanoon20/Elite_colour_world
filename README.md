@@ -69,3 +69,7 @@ automatically. For drag-and-drop or a custom domain, set `siteUrl` in `site.json
 ## Images
 
 Current product and category images are 3D renders made for this demo. They are not photos of real stock. The hero shows a 360° 3D turntable (`src/three/`, still picture `public/images/hero/stage.webp` as fallback) until real photos are uploaded in the admin app.
+
+## Icon credits
+
+The 3D icons in `public/images/icons/` are from [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji), MIT licence (copy kept in the same folder).
