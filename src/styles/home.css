@@ -32,6 +32,7 @@
 .hero-art .turn-hint { left: 6%; display: flex; align-items: center; gap: 8px; margin: 0; padding: 9px 15px; border-radius: 22px; font-size: .78rem; font-weight: 700; white-space: nowrap; pointer-events: none; transition: opacity .5s; }
 .turn-hint svg { color: var(--accent); } .hero-art .turn-hint.gone { opacity: 0; }
 .turn-play { right: 6%; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; } .turn-play:hover { border-color: var(--gold); color: var(--accent); }
+.turn-sound { bottom: calc(1% + 52px); }
 .hero-chips { position: absolute; right: 0; top: -30px; display: flex; gap: 10px; }
 .hero-chips li { display: flex; align-items: center; gap: 10px; padding: 11px 15px; border: 1px solid var(--glass-edge); border-radius: 12px; background: var(--chip); backdrop-filter: blur(10px); font-size: .76rem; line-height: 1.35; color: var(--soft); }
 .hero-chips svg { flex: none; color: var(--accent); } .hero-chips strong { display: block; color: var(--text); font-size: .82rem; } .hero-chips a:hover strong { color: var(--accent); }
@@ -56,7 +57,7 @@
   .hero::before { background: linear-gradient(118deg, transparent 56%, rgba(255,181,21,.09) 56.2% 72%, transparent 72.2% 78%, rgba(255,181,21,.4) 78.1% 78.7%, transparent 78.8%); }
   .hero-in { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 4px; padding-block: 8px 92px; }
   .hero-art { order: -1; width: min(100%, 540px, 45svh); margin-inline: auto; } .turntable { width: 104%; margin-left: -2%; }
-  .hero-art .turn-hint { bottom: -3%; padding: 7px 11px; font-size: .72rem; } .turn-play { bottom: -3%; }
+  .hero-art .turn-hint { bottom: -3%; padding: 7px 11px; font-size: .72rem; } .turn-play { bottom: -3%; } .turn-sound { bottom: calc(-3% + 52px); }
   .hero h1 { font-size: clamp(2.5rem, 12vw, 5.4rem); margin-bottom: 12px; }
   .hero-copy p { font-size: .94rem; margin-bottom: 16px; }
   .hero-cta { gap: 9px; } .hero-cta .btn { flex: 1 1 220px; min-height: 50px; }
