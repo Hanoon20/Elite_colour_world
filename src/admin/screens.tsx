@@ -258,7 +258,7 @@ export function Settings({ onSignOut }: { onSignOut?: () => void }) {
       <Field label="Heading, line 1"><input {...bind('line1')} maxLength={32} /></Field>
       <Field label="Heading, line 2"><input {...bind('line2')} maxLength={32} /></Field>
       <Field label="Text under the heading"><textarea {...bind('heroText')} rows={3} maxLength={220} /></Field>
-      <Photos label="Background photos" hint="Wide, real photos of the shop or products. Without photos, your logo is shown under a spotlight." max={5} size={1920} value={heroImages} onChange={setHeroImages} />
+      <Photos label="Background photos" hint="Wide, real photos of the shop or products. Without photos, the built-in product artwork is shown." max={5} size={1920} value={heroImages} onChange={setHeroImages} />
       <Field label="Numbers" hint="One per line, like 12+: Expert staff"><textarea {...bind('stats')} rows={3} /></Field>
       <h2>Google</h2>
       <Field label="Google review link" hint="From your Google Business Profile: “Ask for reviews”"><input {...bind('reviewUrl')} type="url" /></Field>

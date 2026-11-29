@@ -79,7 +79,7 @@ export function Header() {
           <div className="header-actions">
             <button type="button" className="icon-btn" onClick={() => open('search')} aria-label="Search products"><Search size={21} /></button>
             <button type="button" className="icon-btn list-btn" onClick={() => open('list')} aria-label={`Inquiry list, ${count} items`}><ListChecks size={21} />{count > 0 && <span className="count">{count}</span>}</button>
-            <WhatsAppButton className="btn btn-wa btn-sm header-wa">WhatsApp</WhatsAppButton>
+            <WhatsAppButton className="btn btn-gold btn-sm header-wa">Order on WhatsApp</WhatsAppButton>
             <button type="button" className="icon-btn menu-btn" onClick={() => open('menu')} aria-label="Open menu"><Menu size={24} /></button>
           </div>
         </div>

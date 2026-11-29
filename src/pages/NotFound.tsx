@@ -12,7 +12,7 @@ export default function NotFound() {
         <p className="big" aria-hidden>404</p>
         <h1>This page is not on our shelves</h1>
         <p>The address may be mistyped, or the product has been removed.</p>
-        <div className="hero-cta"><Link className="btn btn-red btn-lg" to="/products">Browse products</Link><Link className="btn btn-ghost btn-lg" to="/">Go to home</Link><WhatsAppButton className="btn btn-ghost btn-lg">Ask on WhatsApp</WhatsAppButton></div>
+        <div className="hero-cta"><Link className="btn btn-gold btn-lg" to="/products">Browse products</Link><Link className="btn btn-ghost btn-lg" to="/">Go to home</Link><WhatsAppButton className="btn btn-ghost btn-lg">Ask on WhatsApp</WhatsAppButton></div>
       </div>
     </section>
   );

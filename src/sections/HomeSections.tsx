@@ -1,7 +1,7 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { Link } from 'react-router';
 import { AnimatePresence, m } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Star } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BadgeCheck, Boxes, ChevronLeft, ChevronRight, ListPlus, MessageCircle, MessagesSquare, PenLine, Percent, Search, Star, Store } from 'lucide-react';
 import { mapsLink, site, useCatalog } from '../data/catalog.tsx';
 import { brandSlug, sortProducts } from '../lib/catalog.ts';
 import { productMessage } from '../lib/whatsapp.ts';
@@ -20,7 +20,7 @@ export function Categories() {
             <Reveal delay={(i % 3) * 0.08}>
               <Link to={`/categories/${c.slug}`} className="cat-tile">
                 <img src={c.image} alt={`${c.name} product illustration`} width={1200} height={900} loading="lazy" decoding="async" />
-                <div><h3>{c.name}</h3><p>{c.summary}</p><span>Explore category<ArrowUpRight size={17} aria-hidden /></span></div>
+                <div><h3>{c.name}</h3><p>{c.summary}</p><span>Explore category<ArrowRight size={17} aria-hidden /></span></div>
               </Link>
             </Reveal>
           </li>
@@ -130,33 +130,51 @@ export function Promo({ link = true }: { link?: boolean }) {
   if (!o.enabled) return null;
   return (
     <section className="promo">
-      <div className="promo-slash" aria-hidden />
-      <div className="wrap promo-in">
-        <Reveal><h2>{o.title}</h2><p>{o.text}</p>
-          <div className="hero-cta"><WhatsAppButton className="btn btn-wa btn-lg" message={o.message}>{o.cta}</WhatsAppButton>{link && <Link className="btn btn-ghost btn-lg" to="/offers">See offers</Link>}</div>
+      <div className="wrap">
+        <Reveal className="promo-in">
+          <span className="promo-seal" aria-hidden><Percent size={38} strokeWidth={2.6} /></span>
+          <div><h2>{o.title}</h2><p>{o.text}</p></div>
+          <div className="hero-cta"><WhatsAppButton className="btn btn-gold btn-lg" message={o.message}>{o.cta}</WhatsAppButton>{link && <Link className="btn btn-dark btn-lg" to="/offers">See offers</Link>}</div>
         </Reveal>
-        <div className="promo-art" aria-hidden>
-          <img className="p1" src="/images/hero/grinder.webp" alt="" width={800} height={800} loading="lazy" />
-          <img className="p2" src="/images/hero/spray.webp" alt="" width={700} height={700} loading="lazy" />
-        </div>
+      </div>
+    </section>
+  );
+}
+
+/** The real ordering flow of this site, in the order a customer goes through it. */
+const STEPS = [
+  { title: 'Find products', text: 'Search or browse by category.', Icon: Search },
+  { title: 'Add to your list', text: 'Pick items and set quantities.', Icon: ListPlus },
+  { title: 'Add your details', text: 'Your name and a note, if you like.', Icon: PenLine },
+  { title: 'Send on WhatsApp', text: 'One message with your whole list.', Icon: MessageCircle },
+  { title: 'We confirm', text: 'Price, stock and delivery details.', Icon: BadgeCheck },
+];
+export function HowToOrder() {
+  return (
+    <section className="section white">
+      <div className="wrap">
+        <SectionHead title="How to order" text="No account and no online payment." />
+        <ol className="steps">{STEPS.map(({ title, text, Icon }, i) => (
+          <li key={title}><Reveal delay={i * 0.07}><span aria-hidden><Icon size={28} /></span><h3>{i + 1}. {title}</h3><p>{text}</p></Reveal></li>
+        ))}</ol>
       </div>
     </section>
   );
 }
 
 const REASONS = [
-  ['Wide selection', 'Tools, paints, electrical, plumbing and building materials in one place.', '#c9181f', 'paint'],
-  ['Easy ordering', 'Pick products, set quantities and send one WhatsApp message.', '#e9bb52', 'hammer'],
-  ['Help choosing', 'Describe the job. We will help you find what suits it.', '#343434', 'spray'],
-  ['A store you can visit', `Find us at ${site.address.street}, ${site.address.city}.`, '#0a0a0a', 'helmet'],
+  { title: 'Wide selection', text: 'Tools, paints, electrical, plumbing and building materials in one place.', Icon: Boxes },
+  { title: 'Easy ordering', text: 'Pick products, set quantities and send one WhatsApp message.', Icon: MessageCircle },
+  { title: 'Help choosing', text: 'Describe the job. We will help you find what suits it.', Icon: MessagesSquare },
+  { title: 'A store you can visit', text: `Find us at ${site.address.street}, ${site.address.city}.`, Icon: Store },
 ];
 export function WhyElite() {
   return (
     <section className="section light">
       <div className="wrap">
         <SectionHead title="Why Elite Colour World" text="A hardware store that makes choosing and ordering simple." />
-        <ul className="chips-wall">{REASONS.map(([title, text, colour, art], i) => (
-          <li key={title}><Reveal delay={i * 0.08} className="swatch"><div className="swatch-colour" style={{ background: colour }}><img src={`/images/hero/${art}.webp`} alt="" width={900} height={900} loading="lazy" decoding="async" /></div><div className="swatch-text"><h3>{title}</h3><p>{text}</p></div></Reveal></li>
+        <ul className="why">{REASONS.map(({ title, text, Icon }) => (
+          <li key={title}><Icon size={34} strokeWidth={1.7} aria-hidden /><div><h3>{title}</h3><p>{text}</p></div></li>
         ))}</ul>
       </div>
     </section>
@@ -197,7 +215,7 @@ export function Inspiration() {
               <m.img key={label} src={image} alt={`Products for ${label.toLowerCase()} projects`} width={1200} height={900} loading="lazy"
                 initial={{ opacity: 0, scale: 1.08 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }} />
             </AnimatePresence>
-            <div><h3>{title}</h3><p>{text}</p><Link className="btn btn-red" to={`/categories/${slug}`}>Shop {categories.find((c) => c.slug === slug)?.name}</Link></div>
+            <div><h3>{title}</h3><p>{text}</p><Link className="btn btn-gold" to={`/categories/${slug}`}>Shop {categories.find((c) => c.slug === slug)?.name}</Link></div>
           </div>
         </div>
       </div>
@@ -209,7 +227,8 @@ export function CtaBand() {
   return (
     <section className="cta-band">
       <div className="wrap">
-        <Reveal><h2>Need the Right Product for Your Project?</h2><p>Our team is ready to help you find the right tools and hardware.</p></Reveal>
+        <div className="cta-art" aria-hidden><img src="/images/hero/grinder.webp" alt="" width={700} height={700} loading="lazy" /></div>
+        <Reveal className="cta-text"><h2>Need the Right Product for Your Project?</h2><p>Our team is ready to help you find the right tools and hardware.</p></Reveal>
         <WhatsAppButton className="btn btn-white btn-lg">Chat with Elite on WhatsApp</WhatsAppButton>
       </div>
     </section>

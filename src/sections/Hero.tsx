@@ -1,9 +1,10 @@
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { m, useReducedMotion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
-import { Fragment, useEffect, useState } from 'react';
-import { site, useCatalog } from '../data/catalog.tsx';
+import { ArrowRight, LayoutGrid, MapPin, MessageCircle, PackageCheck, Phone, Search, Users } from 'lucide-react';
+import { Fragment, useEffect, useState, type FormEvent } from 'react';
+import { mapsLink, site, useCatalog } from '../data/catalog.tsx';
 import { WhatsAppButton } from '../components/ui.tsx';
+import Turntable from './Turntable.tsx';
 
 /** Real photos uploaded in the admin app: slow zoom with cross-fade. */
 function Photos({ images }: { images: string[] }) {
@@ -40,44 +41,78 @@ function Count({ value }: { value: string }) {
 
 const Line = ({ text, from }: { text: string; from: number }) => (
   <span className="line">{text.split(' ').map((w, i) => (
-    <Fragment key={w + i}><span className="mask"><m.span initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ delay: from + i * 0.1, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}>{w}</m.span></span>{' '}</Fragment>
+    <Fragment key={w + i}><span className="mask"><m.span initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ delay: from + i * 0.08, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>{w}</m.span></span>{' '}</Fragment>
   ))}</span>
 );
 
-export default function Hero() {
+function Finder() {
   const { categories } = useCatalog();
+  const go = useNavigate();
+  const find = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = new FormData(e.currentTarget), params = new URLSearchParams();
+    for (const key of ['category', 'q']) { const v = String(form.get(key) ?? '').trim(); if (v) params.set(key, v); }
+    go(`/products${params.size ? `?${params}` : ''}`);
+  };
+  return (
+    <div className="finder">
+      <form aria-label="Find products" onSubmit={find}>
+        <label>Category<select name="category" defaultValue=""><option value="">All categories</option>{categories.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}</select></label>
+        <label>What do you need?<input name="q" type="search" placeholder="Drill, paint, tap…" maxLength={60} autoComplete="off" /></label>
+        <button className="btn btn-gold btn-lg" type="submit"><Search size={19} aria-hidden />Find products</button>
+      </form>
+      <nav aria-label="Quick category links"><ul>{categories.map((c) => <li key={c.slug}><Link to={`/categories/${c.slug}`}>{c.name}</Link></li>)}</ul></nav>
+    </div>
+  );
+}
+
+function Stats() {
+  const { categories } = useCatalog();
+  const cells = [
+    ...site.stats.map((s, i) => ({ ...s, Icon: i % 2 ? PackageCheck : Users })),
+    { value: String(categories.length), label: 'Product categories', Icon: LayoutGrid },
+    { value: 'WhatsApp', label: 'Order in one message', Icon: MessageCircle },
+  ];
+  return <ul className="hero-stats">{cells.map(({ value, label, Icon }) => <li key={label}><Icon size={30} aria-hidden /><strong><Count value={value} /></strong><span>{label}</span></li>)}</ul>;
+}
+
+export default function Hero() {
   const photos = site.heroImages ?? [];
   return (
-    <section className={photos.length ? 'hero hero-photos' : 'hero'} aria-labelledby="hero-title">
-      {photos.length > 0 && (
-        <m.div className="hero-media" aria-hidden initial={{ opacity: 0, scale: 1.12 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 2, ease: [0.16, 1, 0.3, 1] }}>
-          <Photos images={photos} />
-          <div className="hero-shade" />
-        </m.div>
-      )}
-      <div className="wrap hero-in">
-        {/* The shop's own logo emblem under a spotlight; real photos replace it once uploaded. */}
-        {!photos.length && (
-          <div className="hero-emblem" aria-hidden>
-            <img src="/brand/mark-large.webp" alt="" width={987} height={699} fetchPriority="high" />
-            <span />
-          </div>
-        )}
-        <div className="hero-copy">
-          <h1 id="hero-title">{site.heroLines.map((l, i) => <Line key={l} text={l} from={0.2 + i * 0.3} />)}</h1>
-          <m.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, duration: 0.7 }}>
-            <p>{site.heroText}</p>
-            <div className="hero-cta">
-              <Link className="btn btn-gold btn-lg" to="/products">Explore Products<ArrowRight size={19} aria-hidden /></Link>
-              <WhatsAppButton className="btn btn-ghost btn-lg">Order via WhatsApp</WhatsAppButton>
-            </div>
-            {site.stats.length > 0 && <dl className="hero-stats">{site.stats.map((s) => <div key={s.label}><dt>{s.label}</dt><dd><Count value={s.value} /></dd></div>)}</dl>}
+    <>
+      <section className={photos.length ? 'hero hero-photos' : 'hero'} aria-labelledby="hero-title">
+        {photos.length > 0 && (
+          <m.div className="hero-media" aria-hidden initial={{ opacity: 0, scale: 1.1 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}>
+            <Photos images={photos} />
+            <div className="hero-shade" />
           </m.div>
+        )}
+        <div className="wrap hero-in">
+          <div className="hero-copy">
+            <h1 id="hero-title">{site.heroLines.map((l, i) => <Line key={l} text={l} from={0.15 + i * 0.25} />)}</h1>
+            <m.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.65, duration: 0.6 }}>
+              <p>{site.heroText}</p>
+              <div className="hero-cta">
+                <Link className="btn btn-gold btn-lg" to="/products">Explore Products<ArrowRight size={19} aria-hidden /></Link>
+                <WhatsAppButton className="btn btn-ghost btn-lg">Order via WhatsApp</WhatsAppButton>
+              </div>
+            </m.div>
+          </div>
+          {!photos.length && (
+            <div className="hero-art">
+              <m.div initial={{ opacity: 0.01, x: 70 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}>
+                <Turntable />
+              </m.div>
+              <ul className="hero-chips">
+                <li><MessageCircle size={20} aria-hidden /><span><strong>Order on WhatsApp</strong>Send your list</span></li>
+                <li><MapPin size={20} aria-hidden /><a href={mapsLink} target="_blank" rel="noopener noreferrer"><strong>Visit the shop</strong>{site.address.street}</a></li>
+                <li><Phone size={20} aria-hidden /><a href={`tel:${site.phone}`}><strong>Call us</strong>{site.phoneDisplay}</a></li>
+              </ul>
+            </div>
+          )}
         </div>
-      </div>
-      <nav className="hero-strip" aria-label="Quick category links">
-        <ul className="wrap">{categories.map((c) => <li key={c.slug}><Link to={`/categories/${c.slug}`}>{c.name}</Link></li>)}</ul>
-      </nav>
-    </section>
+      </section>
+      <div className="wrap hero-after"><Finder /><Stats /></div>
+    </>
   );
 }

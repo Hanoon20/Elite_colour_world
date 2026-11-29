@@ -4,6 +4,7 @@ import { createBrowserRouter, Outlet, ScrollRestoration, useLocation, useNavigat
 import { RouterProvider } from 'react-router/dom';
 import { domAnimation, LazyMotion, m, MotionConfig } from 'framer-motion';
 import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/archivo/wdth-italic.css';
 import './styles/base.css';
 import './styles/components.css';
 import './styles/home.css';
@@ -45,7 +46,7 @@ function Root() {
   );
 }
 
-const Crash = () => <div className="notfound"><div className="wrap"><h1>Something went wrong</h1><p>Reload the page to try again.</p><button className="btn btn-red" onClick={() => window.location.reload()}>Reload</button></div></div>;
+const Crash = () => <div className="notfound"><div className="wrap"><h1>Something went wrong</h1><p>Reload the page to try again.</p><button className="btn btn-gold" onClick={() => window.location.reload()}>Reload</button></div></div>;
 
 const page = <K extends string>(load: () => Promise<Record<K, ComponentType>>, name: K) => async () => ({ Component: (await load())[name] });
 const info = () => import('./pages/Info.tsx');

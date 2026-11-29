@@ -65,4 +65,4 @@ automatically. For drag-and-drop or a custom domain, set `siteUrl` in `site.json
 
 ## Images
 
-Current product and category images are 3D renders made for this demo. They are not photos of real stock. The hero shows the logo emblem (`public/brand/mark-large.webp`) until real photos are uploaded.
+Current product and category images are 3D renders made for this demo. They are not photos of real stock. The hero shows a 360° 3D turntable (`src/three/`, still picture `public/images/hero/stage.webp` as fallback) until real photos are uploaded in the admin app.

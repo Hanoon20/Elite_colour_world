@@ -113,7 +113,7 @@ function CatalogView({ fixed, meta }: { fixed?: Category; meta: PageMeta }) {
       <Dialog open={drawer} onClose={() => setDrawer(false)} className="drawer" label="Filters">
         <div className="drawer-head"><h2>Filters</h2><button type="button" className="icon-btn" onClick={() => setDrawer(false)} aria-label="Close filters"><X size={24} /></button></div>
         <div className="drawer-body">{filters('drawer')}</div>
-        <div className="drawer-foot"><button type="button" className="btn btn-line" onClick={clearAll}>Clear</button><button type="button" className="btn btn-red" onClick={() => setDrawer(false)}>Show {results.length} products</button></div>
+        <div className="drawer-foot"><button type="button" className="btn btn-line" onClick={clearAll}>Clear</button><button type="button" className="btn btn-gold" onClick={() => setDrawer(false)}>Show {results.length} products</button></div>
       </Dialog>
     </>
   );

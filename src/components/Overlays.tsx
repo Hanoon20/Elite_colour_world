@@ -54,7 +54,7 @@ function SearchPanel() {
           </li>
         ))}
       </ul>
-      {results.length > 0 && <button type="button" className="btn btn-red see-all" onClick={() => go(`/products?q=${encodeURIComponent(q.trim())}`)}>See all {results.length} results</button>}
+      {results.length > 0 && <button type="button" className="btn btn-gold see-all" onClick={() => go(`/products?q=${encodeURIComponent(q.trim())}`)}>See all {results.length} results</button>}
       {q.trim() && !results.length && (
         <div className="empty">
           <h2>No products match “{q.trim()}”</h2>
@@ -79,7 +79,7 @@ function InquiryList() {
       {!items.length ? (
         <div className="drawer-body empty">
           <h3>Your list is empty</h3><p>Add products, set quantities, then send everything to us in one WhatsApp message.</p>
-          <Link className="btn btn-red" to="/products" onClick={() => open(null)}>Browse products</Link>
+          <Link className="btn btn-gold" to="/products" onClick={() => open(null)}>Browse products</Link>
         </div>
       ) : (
         <div className="drawer-body">
