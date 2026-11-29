@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#070a10" />
+  <!-- light or dark: the visitor's choice, else the device setting. Runs before the first paint; the admin app keeps its own look -->
+  <script>
+    (function () {
+      if (/^\/admin(\/|$)/.test(location.pathname)) return;
+      var t; try { t = localStorage.getItem('ecw-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff');
+    })();
+  </script>
   <!--seo-start-->
   <title>Elite Colour World | Hardware, Paints &amp; Power Tools in Puttalam</title>
   <meta name="description" content="Hardware, paints, power tools, electrical, plumbing and building materials from Elite Colour World, Mannar Road, Puttalam." />

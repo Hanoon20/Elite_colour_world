@@ -5,6 +5,7 @@ import { ChevronDown, ListChecks, Menu, Search, X } from 'lucide-react';
 import { shopOn, site, useCatalog } from '../data/catalog.tsx';
 import { useStore } from '../context/store.tsx';
 import { Dialog, WhatsAppButton } from './ui.tsx';
+import { ThemeSwitch } from './ThemeSwitch.tsx';
 
 const LINKS = [['/', 'Home'], ['/products', 'Products'], ['/brands', 'Brands'], ['/offers', 'Offers'], ['/about', 'About us'], ['/contact', 'Contact']] as const;
 
@@ -90,9 +91,10 @@ export function Header() {
           </ul></nav>
           <div className="header-actions">
             {shop && <>
-              <button type="button" className="icon-btn" onClick={() => open('search')} aria-label="Search products"><Search size={21} /></button>
+              <button type="button" className="icon-btn search-btn" onClick={() => open('search')} aria-label="Search products"><Search size={21} /></button>
               <button type="button" className="icon-btn list-btn" onClick={() => open('list')} aria-label={`Inquiry list, ${count} items`}><ListChecks size={21} />{count > 0 && <span className="count">{count}</span>}</button>
             </>}
+            <ThemeSwitch />
             <WhatsAppButton className="btn btn-gold btn-sm header-wa">{shop ? 'Order on WhatsApp' : 'WhatsApp us'}</WhatsAppButton>
             <button type="button" className="icon-btn menu-btn" onClick={() => open('menu')} aria-label="Open menu"><Menu size={24} /></button>
           </div>
