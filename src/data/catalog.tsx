@@ -27,6 +27,8 @@ const mapsFor = (s: Site) => s.mapsUrl ||
 
 export const site: Site = { ...bundled.site };
 export let mapsLink = mapsFor(site);
+/** Online shop on (default), or business landing page only. Switched from the admin app. */
+export const shopOn = () => site.ecommerce !== false;
 const catalog = build(mergeDocs(bundled, []));
 
 export function applyDocs(docs: Doc[]) {

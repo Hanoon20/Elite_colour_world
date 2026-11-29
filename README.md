@@ -4,6 +4,9 @@ React + TypeScript + Vite. Website with WhatsApp ordering, plus an installable m
 The database (Supabase) is optional: until it is connected the admin app runs in demo mode and saves in that browser only.
 Setup: `docs/ADMIN_SETUP.md`.
 
+The online shop can be switched off on the admin Home screen (or `"ecommerce": false` in `src/data/site.json`).
+The website then shows a one-page business landing page: no products, search or inquiry list.
+
 ## Run
 
 Needs Node 22.18 or newer.

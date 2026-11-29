@@ -1,6 +1,6 @@
 import { StrictMode, useEffect, useRef, type ComponentType } from 'react';
 import { createRoot } from 'react-dom/client';
-import { createBrowserRouter, Outlet, ScrollRestoration, useLocation, useNavigation } from 'react-router';
+import { createBrowserRouter, Navigate, Outlet, ScrollRestoration, useLocation, useNavigation } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 import { domAnimation, LazyMotion, m, MotionConfig } from 'framer-motion';
 import '@fontsource-variable/archivo/wdth.css';
@@ -9,7 +9,7 @@ import './styles/base.css';
 import './styles/components.css';
 import './styles/home.css';
 import './styles/pages.css';
-import { CatalogProvider } from './data/catalog.tsx';
+import { CatalogProvider, shopOn } from './data/catalog.tsx';
 import { StoreProvider } from './context/store.tsx';
 import { AnnouncementBar, Header } from './components/Header.tsx';
 import { Footer } from './components/Footer.tsx';
@@ -39,7 +39,8 @@ function Root() {
           </main>
           <Footer />
           <Overlays />
-          <ScrollRestoration />
+          {/* typed addresses all start as "default": tell them apart, so /#contact opens at that section */}
+          <ScrollRestoration getKey={(l) => (l.key === 'default' ? l.pathname + l.search + l.hash : l.key)} />
         </StoreProvider></CatalogProvider>
       </MotionConfig>
     </LazyMotion>
@@ -52,19 +53,28 @@ const page = <K extends string>(load: () => Promise<Record<K, ComponentType>>, n
 const info = () => import('./pages/Info.tsx');
 const catalog = () => import('./pages/Catalog.tsx');
 
+/** With the online shop off, these addresses lead to the matching part of the landing page. */
+const SECTION: Record<string, string> = { products: '/#services', categories: '/#services', brands: '/#brands', about: '/#about', contact: '/#contact' };
+function FullSiteOnly() {
+  const { pathname } = useLocation();
+  return shopOn() ? <Outlet /> : <Navigate to={SECTION[pathname.split('/')[1]] ?? '/'} replace />;
+}
+
 const router = createBrowserRouter([{
   path: '/admin/*', lazy: page(() => import('./admin/Admin.tsx'), 'default'), HydrateFallback: Loader, errorElement: <Crash />,
 }, {
   path: '/', Component: Root, errorElement: <Crash />, HydrateFallback: Loader,
   children: [
     { index: true, Component: Home },
-    { path: 'products', lazy: page(catalog, 'Products') },
-    { path: 'products/:slug', lazy: page(() => import('./pages/ProductDetail.tsx'), 'default') },
-    { path: 'categories/:slug', lazy: page(catalog, 'CategoryPage') },
-    { path: 'brands', lazy: page(info, 'BrandsPage') },
-    { path: 'offers', lazy: page(info, 'OffersPage') },
-    { path: 'about', lazy: page(info, 'AboutPage') },
-    { path: 'contact', lazy: page(info, 'ContactPage') },
+    { Component: FullSiteOnly, children: [
+      { path: 'products', lazy: page(catalog, 'Products') },
+      { path: 'products/:slug', lazy: page(() => import('./pages/ProductDetail.tsx'), 'default') },
+      { path: 'categories/:slug', lazy: page(catalog, 'CategoryPage') },
+      { path: 'brands', lazy: page(info, 'BrandsPage') },
+      { path: 'offers', lazy: page(info, 'OffersPage') },
+      { path: 'about', lazy: page(info, 'AboutPage') },
+      { path: 'contact', lazy: page(info, 'ContactPage') },
+    ] },
     { path: '*', lazy: page(() => import('./pages/NotFound.tsx'), 'default') },
   ],
 }]);

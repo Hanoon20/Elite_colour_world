@@ -26,10 +26,12 @@ function render(m: PageMeta) {
   return template.replace(/<!--seo-start-->[\s\S]*<!--seo-end-->/, () => tags.join('\n  '));
 }
 
+// With the online shop off only the landing page is listed; the other addresses lead back to it.
+const shop = site.ecommerce !== false;
 const pages: PageMeta[] = [
-  ...Object.values(staticMeta(site, base)),
-  ...categories.map((c) => categoryMeta(site, c, base)),
-  ...products.map((p) => productMeta(site, p, categories.find((c) => c.slug === p.category), base)),
+  ...Object.values(staticMeta(site, base)).map((m) => (shop || m.path === '/' ? m : { ...m, noindex: true, jsonLd: undefined })),
+  ...(shop ? categories.map((c) => categoryMeta(site, c, base)) : []),
+  ...(shop ? products.map((p) => productMeta(site, p, categories.find((c) => c.slug === p.category), base)) : []),
 ];
 for (const m of [...pages, notFoundMeta(site)]) {
   const file = m.path === '/' ? 'dist/index.html' : `dist${m.path}.html`;

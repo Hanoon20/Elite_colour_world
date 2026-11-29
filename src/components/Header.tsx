@@ -2,11 +2,20 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { m, useScroll } from 'framer-motion';
 import { ChevronDown, ListChecks, Menu, Search, X } from 'lucide-react';
-import { site, useCatalog } from '../data/catalog.tsx';
+import { shopOn, site, useCatalog } from '../data/catalog.tsx';
 import { useStore } from '../context/store.tsx';
 import { Dialog, WhatsAppButton } from './ui.tsx';
 
 const LINKS = [['/', 'Home'], ['/products', 'Products'], ['/brands', 'Brands'], ['/offers', 'Offers'], ['/about', 'About us'], ['/contact', 'Contact']] as const;
+
+/** Links of the landing page: all of them are places on the home page. */
+export function useSections() {
+  const { showcaseBrands } = useCatalog();
+  const { pathname, hash } = useLocation();
+  return ([['', 'Home'], ['#services', 'What we offer'], ...(showcaseBrands.length ? [['#brands', 'Brands']] : []), ['#about', 'About us'], ['#contact', 'Contact']] as [string, string][])
+    .map(([to, label]) => ({ to: `/${to}`, label, active: pathname === '/' && hash === to }));
+}
+const SectionLinks = () => <>{useSections().map(({ to, label, active }) => <li key={to}><Link to={to} className={active ? 'active' : undefined} aria-current={active ? 'location' : undefined}>{label}</Link></li>)}</>;
 
 export function Logo() {
   return (
@@ -62,6 +71,7 @@ function CategoryMenu() {
 export function Header() {
   const { count, open, panel } = useStore();
   const { categories } = useCatalog();
+  const shop = shopOn();
   const [solid, setSolid] = useState(false);
   const { scrollYProgress, scrollY } = useScroll();
   useEffect(() => scrollY.on('change', (y) => setSolid(y > 48)), [scrollY]);
@@ -72,14 +82,18 @@ export function Header() {
         <div className="wrap header-in">
           <Logo />
           <nav aria-label="Main" className="nav"><ul>
-            {LINKS.slice(0, 2).map(([to, label]) => <li key={to}><NavLink to={to} end={to === '/'}>{label}</NavLink></li>)}
-            <CategoryMenu />
-            {LINKS.slice(2).map(([to, label]) => <li key={to}><NavLink to={to}>{label}</NavLink></li>)}
+            {shop ? <>
+              {LINKS.slice(0, 2).map(([to, label]) => <li key={to}><NavLink to={to} end={to === '/'}>{label}</NavLink></li>)}
+              <CategoryMenu />
+              {LINKS.slice(2).map(([to, label]) => <li key={to}><NavLink to={to}>{label}</NavLink></li>)}
+            </> : <SectionLinks />}
           </ul></nav>
           <div className="header-actions">
-            <button type="button" className="icon-btn" onClick={() => open('search')} aria-label="Search products"><Search size={21} /></button>
-            <button type="button" className="icon-btn list-btn" onClick={() => open('list')} aria-label={`Inquiry list, ${count} items`}><ListChecks size={21} />{count > 0 && <span className="count">{count}</span>}</button>
-            <WhatsAppButton className="btn btn-gold btn-sm header-wa">Order on WhatsApp</WhatsAppButton>
+            {shop && <>
+              <button type="button" className="icon-btn" onClick={() => open('search')} aria-label="Search products"><Search size={21} /></button>
+              <button type="button" className="icon-btn list-btn" onClick={() => open('list')} aria-label={`Inquiry list, ${count} items`}><ListChecks size={21} />{count > 0 && <span className="count">{count}</span>}</button>
+            </>}
+            <WhatsAppButton className="btn btn-gold btn-sm header-wa">{shop ? 'Order on WhatsApp' : 'WhatsApp us'}</WhatsAppButton>
             <button type="button" className="icon-btn menu-btn" onClick={() => open('menu')} aria-label="Open menu"><Menu size={24} /></button>
           </div>
         </div>
@@ -88,9 +102,11 @@ export function Header() {
       <Dialog open={panel === 'menu'} onClose={close} className="drawer mobile-menu" label="Menu">
         <div className="drawer-head"><Logo /><button type="button" className="icon-btn" onClick={close} aria-label="Close menu"><X size={24} /></button></div>
         <nav aria-label="Mobile" className="drawer-body" onClick={(e) => (e.target as HTMLElement).closest('a') && close()}>
-          <ul className="mm-links">{LINKS.map(([to, label]) => <li key={to}><NavLink to={to} end={to === '/'}>{label}</NavLink></li>)}</ul>
-          <h2>Categories</h2>
-          <ul className="mm-cats">{categories.map((c) => <li key={c.slug}><NavLink to={`/categories/${c.slug}`}>{c.name}</NavLink></li>)}</ul>
+          <ul className="mm-links">{shop ? LINKS.map(([to, label]) => <li key={to}><NavLink to={to} end={to === '/'}>{label}</NavLink></li>) : <SectionLinks />}</ul>
+          {shop && <>
+            <h2>Categories</h2>
+            <ul className="mm-cats">{categories.map((c) => <li key={c.slug}><NavLink to={`/categories/${c.slug}`}>{c.name}</NavLink></li>)}</ul>
+          </>}
           <WhatsAppButton>Chat on WhatsApp</WhatsAppButton>
         </nav>
       </Dialog>

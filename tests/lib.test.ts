@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { inquiryMessage, productMessage, waLink, clampQty } from '../src/lib/whatsapp.ts';
 import { filterProducts, searchProducts, sortProducts } from '../src/lib/catalog.ts';
 import { badges, effectivePrice } from '../src/lib/format.ts';
+import { mergeDocs } from '../src/lib/docs.ts';
 import type { Product } from '../src/types.ts';
 
 const load = (f: string) => JSON.parse(readFileSync(new URL(`../src/data/${f}.json`, import.meta.url), 'utf8'));
@@ -55,4 +56,11 @@ test('price sorting keeps unpriced items last', () => {
     const priced = r.filter((x) => x != null);
     assert.deepEqual(r.slice(0, priced.length), [...priced].sort((a, b) => (s === 'price-asc' ? a - b : b - a)));
   }
+});
+
+test('online shop is on by default and can be switched off by saved settings', () => {
+  const bundled = { site: load('site'), products, brands: load('brands') };
+  assert.equal(mergeDocs(bundled, []).site.ecommerce, true);
+  assert.equal(mergeDocs(bundled, [{ kind: 'settings', id: 'site', data: { ecommerce: false } }]).site.ecommerce, false);
+  assert.equal(mergeDocs(bundled, [{ kind: 'settings', id: 'site', data: { email: 'a@b.lk' } }]).site.ecommerce, true);
 });

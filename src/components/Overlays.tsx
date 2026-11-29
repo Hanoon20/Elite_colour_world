@@ -1,7 +1,7 @@
 import { useEffect, useState, type KeyboardEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
-import { House, LayoutGrid, ListChecks, MessageCircle, Search, Trash2, X } from 'lucide-react';
-import { useCatalog, site } from '../data/catalog.tsx';
+import { House, LayoutGrid, ListChecks, Mail, MessageCircle, Phone, Search, Trash2, X } from 'lucide-react';
+import { shopOn, useCatalog, site } from '../data/catalog.tsx';
 import { useStore } from '../context/store.tsx';
 import { searchProducts } from '../lib/catalog.ts';
 import { effectivePrice, formatPrice } from '../lib/format.ts';
@@ -108,20 +108,30 @@ function InquiryList() {
 
 export function Overlays() {
   const { panel, open, count, toast } = useStore();
-  const { pathname } = useLocation();
-  useEffect(() => open(null), [pathname, open]);
+  const { pathname, hash } = useLocation();
+  useEffect(() => open(null), [pathname, hash, open]);
   const close = () => open(null);
+  const shop = shopOn();
+  const here = (on: boolean) => (on ? 'page' as const : undefined);
   return (
     <>
-      <Dialog open={panel === 'search'} onClose={close} className="search-dialog" label="Product search"><SearchPanel /></Dialog>
-      <Dialog open={panel === 'list'} onClose={close} className="drawer" label="Inquiry list"><InquiryList /></Dialog>
-      <div className="toast" role="status">{toast && <p>{toast}<button type="button" onClick={() => open('list')}>View list</button></p>}</div>
+      {shop && <>
+        <Dialog open={panel === 'search'} onClose={close} className="search-dialog" label="Product search"><SearchPanel /></Dialog>
+        <Dialog open={panel === 'list'} onClose={close} className="drawer" label="Inquiry list"><InquiryList /></Dialog>
+        <div className="toast" role="status">{toast && <p>{toast}<button type="button" onClick={() => open('list')}>View list</button></p>}</div>
+      </>}
       <aside aria-label="WhatsApp chat"><WhatsAppButton className="fab" label="Chat with us on WhatsApp"><span className="sr-only">WhatsApp</span></WhatsAppButton></aside>
       <nav className="mobile-bar" aria-label="Quick actions">
-        <Link to="/" aria-current={pathname === '/' ? 'page' : undefined}><House size={21} aria-hidden />Home</Link>
-        <Link to="/products" aria-current={pathname === '/products' ? 'page' : undefined}><LayoutGrid size={21} aria-hidden />Products</Link>
-        <button type="button" onClick={() => open('search')}><Search size={21} aria-hidden />Search</button>
-        <button type="button" onClick={() => open('list')}><ListChecks size={21} aria-hidden />List{count > 0 && <span className="count">{count}</span>}</button>
+        <Link to="/" aria-current={here(pathname === '/' && (shop || !hash))}><House size={21} aria-hidden />Home</Link>
+        {shop ? <>
+          <Link to="/products" aria-current={here(pathname === '/products')}><LayoutGrid size={21} aria-hidden />Products</Link>
+          <button type="button" onClick={() => open('search')}><Search size={21} aria-hidden />Search</button>
+          <button type="button" onClick={() => open('list')}><ListChecks size={21} aria-hidden />List{count > 0 && <span className="count">{count}</span>}</button>
+        </> : <>
+          <Link to="/#services" aria-current={here(hash === '#services')}><LayoutGrid size={21} aria-hidden />Services</Link>
+          <Link to="/#contact" aria-current={here(hash === '#contact')}><Mail size={21} aria-hidden />Contact</Link>
+          <a href={`tel:${site.phone}`}><Phone size={21} aria-hidden />Call</a>
+        </>}
         <a className="wa" href={waLink(site.whatsapp, generalMessage)} target="_blank" rel="noopener noreferrer"><MessageCircle size={21} aria-hidden />WhatsApp</a>
       </nav>
     </>

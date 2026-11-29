@@ -23,6 +23,8 @@ export interface Brand {
 }
 export interface Review { id: string; author: string; rating: number; text: string; date: string }
 export interface Site {
+  /** false = business landing page: no products, search or inquiry list */
+  ecommerce: boolean;
   name: string; tagline: string; description: string; siteUrl: string;
   whatsapp: string; phone: string; phoneDisplay: string; email: string;
   address: { street: string; city: string; country: string; countryCode: string };

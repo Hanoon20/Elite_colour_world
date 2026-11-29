@@ -55,6 +55,8 @@
 
 /* about, contact, 404 */
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); }
+.about-photo { width: 100%; height: auto; align-self: center; border-radius: 16px; }
+section[id] { scroll-margin-top: 72px; }
 .about h2 { font-size: clamp(2.1rem, 3.6vw, 3rem); margin-bottom: 20px; } .about > div > p { max-width: 54ch; color: #c9d1df; }
 .about-list a { display: grid; padding: 12px 0; border-bottom: 1px solid var(--edge); } .about-list span { font-size: .86rem; color: var(--soft); } .about-list a:hover strong { color: var(--gold); }
 .contact { display: grid; grid-template-columns: .85fr 1.15fr; gap: 20px; align-items: start; }

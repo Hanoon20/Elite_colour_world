@@ -2,29 +2,35 @@ import { useRef, useState, type KeyboardEvent } from 'react';
 import { Link } from 'react-router';
 import { AnimatePresence, m } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, BadgeCheck, Boxes, ChevronLeft, ChevronRight, ListPlus, MessageCircle, MessagesSquare, PenLine, Percent, Search, Star, Store } from 'lucide-react';
-import { mapsLink, site, useCatalog } from '../data/catalog.tsx';
+import { mapsLink, shopOn, site, useCatalog } from '../data/catalog.tsx';
 import { brandSlug, sortProducts } from '../lib/catalog.ts';
-import { productMessage } from '../lib/whatsapp.ts';
+import { productMessage, waLink } from '../lib/whatsapp.ts';
 import type { Brand } from '../types.ts';
 import ProductCard, { Badges } from '../components/ProductCard.tsx';
 import { DemoNotice, Price, Reveal, SectionHead, WhatsAppButton } from '../components/ui.tsx';
 
+/** Shop on: links into the catalogue. Shop off: each department opens a WhatsApp question. */
 export function Categories() {
   const { categories } = useCatalog();
+  const shop = shopOn();
   return (
-    <section className="section dark" id="categories">
+    <section className="section dark" id={shop ? 'categories' : 'services'}>
       <div className="wrap">
-        <SectionHead title="Shop by category" text="Eight departments, from the first measurement to the final coat." />
-        <ul className="cat-grid">{categories.map((c, i) => (
-          <li key={c.slug}>
-            <Reveal delay={(i % 3) * 0.08}>
-              <Link to={`/categories/${c.slug}`} className="cat-tile">
-                <img src={c.image} alt={`${c.name} product illustration`} width={1200} height={900} loading="lazy" decoding="async" />
-                <div><h3>{c.name}</h3><p>{c.summary}</p><span>Explore category<ArrowRight size={17} aria-hidden /></span></div>
-              </Link>
-            </Reveal>
-          </li>
-        ))}</ul>
+        <SectionHead title={shop ? 'Shop by category' : 'What we offer'} text={shop ? 'Eight departments, from the first measurement to the final coat.' : 'Departments for building, painting and repairs. Choose one to ask us about it.'} />
+        <ul className="cat-grid">{categories.map((c, i) => {
+          const body = <>
+            <img src={c.image} alt={`${c.name} product illustration`} width={1200} height={900} loading="lazy" decoding="async" />
+            <div><h3>{c.name}</h3><p>{c.summary}</p><span>{shop ? 'Explore category' : 'Ask on WhatsApp'}<ArrowRight size={17} aria-hidden /></span></div>
+          </>;
+          return (
+            <li key={c.slug}>
+              <Reveal delay={(i % 3) * 0.08}>
+                {shop ? <Link to={`/categories/${c.slug}`} className="cat-tile">{body}</Link>
+                  : <a className="cat-tile" href={waLink(site.whatsapp, `Hello Elite Colour World,\n\nI would like to ask about ${c.name}.\n\nThank you.`)} target="_blank" rel="noopener noreferrer">{body}</a>}
+              </Reveal>
+            </li>
+          );
+        })}</ul>
       </div>
     </section>
   );
@@ -77,7 +83,7 @@ export function BrandWall({ brands }: { brands: Brand[] }) {
   const { products } = useCatalog();
   return (
     <ul className="brand-wall">{brands.map((b) => {
-      const n = products.filter((p) => brandSlug(p.brand) === b.slug).length;
+      const n = shopOn() ? products.filter((p) => brandSlug(p.brand) === b.slug).length : 0;
       const body = <>{b.logo ? <img className="brand-logo" src={b.logo} alt={b.name} loading="lazy" /> : <strong>{b.name}</strong>}<span>{n ? `View ${n} product${n > 1 ? 's' : ''}` : 'Ask about availability'}<ArrowUpRight size={16} aria-hidden /></span></>;
       return <li key={b.slug} className={b.logo ? 'has-logo' : undefined}>{n ? <Link to={`/products?brand=${b.slug}`}>{body}</Link>
         : <WhatsAppButton className="brand-ask" message={`Hello Elite Colour World,\n\nWhich ${b.name} products do you have available?\n\nThank you.`}>{body}</WhatsAppButton>}</li>;
@@ -90,11 +96,11 @@ export function Brands() {
   const partners = showcaseBrands.filter((b) => b.partner), others = showcaseBrands.filter((b) => !b.partner);
   if (!showcaseBrands.length) return null;
   return (
-    <section className="section white">
+    <section className="section white" id="brands">
       <div className="wrap">
         <SectionHead title={partners.length ? 'Brands we collaborate with' : 'Brands you can ask for'}
           text={partners.length ? 'Ask us what is available from each brand today.' : 'Tell us the brand you prefer and we will confirm what is available.'}
-          action={<Link className="btn btn-dark" to="/brands">All brands</Link>} />
+          action={shopOn() ? <Link className="btn btn-dark" to="/brands">All brands</Link> : undefined} />
         <BrandWall brands={partners.length ? partners : others} />
         {partners.length > 0 && others.length > 0 && <><div className="section-head sub"><h3>More brands you can ask for</h3></div><BrandWall brands={others} /></>}
       </div>
@@ -169,11 +175,12 @@ const REASONS = [
   { title: 'A store you can visit', text: `Find us at ${site.address.street}, ${site.address.city}.`, Icon: Store },
 ];
 export function WhyElite() {
+  const reasons = shopOn() ? REASONS : REASONS.map((r) => (r.title === 'Easy ordering' ? { ...r, title: 'Easy to reach', text: 'Call, visit or send us one WhatsApp message.' } : r));
   return (
     <section className="section light">
       <div className="wrap">
-        <SectionHead title="Why Elite Colour World" text="A hardware store that makes choosing and ordering simple." />
-        <ul className="why">{REASONS.map(({ title, text, Icon }) => (
+        <SectionHead title="Why Elite Colour World" text={shopOn() ? 'A hardware store that makes choosing and ordering simple.' : 'A hardware store that is easy to visit and easy to ask.'} />
+        <ul className="why">{reasons.map(({ title, text, Icon }) => (
           <li key={title}><Icon size={34} strokeWidth={1.7} aria-hidden /><div><h3>{title}</h3><p>{text}</p></div></li>
         ))}</ul>
       </div>
@@ -218,6 +225,23 @@ export function Inspiration() {
             <div><h3>{title}</h3><p>{text}</p><Link className="btn btn-gold" to={`/categories/${slug}`}>Shop {categories.find((c) => c.slug === slug)?.name}</Link></div>
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/** Landing page only: who the business is. */
+export function AboutBlock() {
+  return (
+    <section className="section light" id="about">
+      <div className="wrap about">
+        <Reveal>
+          <h2>About {site.name}</h2>
+          <p>A hardware, paint and tool store on {site.address.street}, {site.address.city}. Whether you are repainting a room, repairing a pipe or supplying a building site, we bring tools, paints and hardware together.</p>
+          <p>Visit the store, call us or send a WhatsApp message. We confirm what is available and talk through the details with you.</p>
+          <p><a className="btn btn-dark" href={mapsLink} target="_blank" rel="noopener noreferrer">Get directions</a></p>
+        </Reveal>
+        <img className="about-photo" src="/images/categories/paints.webp" alt="Paint products illustration" width={1200} height={900} loading="lazy" />
       </div>
     </section>
   );

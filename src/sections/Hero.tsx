@@ -2,7 +2,7 @@ import { Link, useNavigate } from 'react-router';
 import { m, useReducedMotion } from 'framer-motion';
 import { ArrowRight, LayoutGrid, MapPin, MessageCircle, PackageCheck, Phone, Search, Users } from 'lucide-react';
 import { Fragment, useEffect, useState, type FormEvent } from 'react';
-import { mapsLink, site, useCatalog } from '../data/catalog.tsx';
+import { mapsLink, shopOn, site, useCatalog } from '../data/catalog.tsx';
 import { WhatsAppButton } from '../components/ui.tsx';
 import Turntable from './Turntable.tsx';
 
@@ -70,14 +70,15 @@ function Stats() {
   const { categories } = useCatalog();
   const cells = [
     ...site.stats.map((s, i) => ({ ...s, Icon: i % 2 ? PackageCheck : Users })),
-    { value: String(categories.length), label: 'Product categories', Icon: LayoutGrid },
-    { value: 'WhatsApp', label: 'Order in one message', Icon: MessageCircle },
+    { value: String(categories.length), label: shopOn() ? 'Product categories' : 'Departments', Icon: LayoutGrid },
+    { value: 'WhatsApp', label: shopOn() ? 'Order in one message' : 'Message us your question', Icon: MessageCircle },
   ];
   return <ul className="hero-stats">{cells.map(({ value, label, Icon }) => <li key={label}><Icon size={30} aria-hidden /><strong><Count value={value} /></strong><span>{label}</span></li>)}</ul>;
 }
 
 export default function Hero() {
   const photos = site.heroImages ?? [];
+  const shop = shopOn();
   return (
     <>
       <section className={photos.length ? 'hero hero-photos' : 'hero'} aria-labelledby="hero-title">
@@ -93,8 +94,8 @@ export default function Hero() {
             <m.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.65, duration: 0.6 }}>
               <p>{site.heroText}</p>
               <div className="hero-cta">
-                <Link className="btn btn-gold btn-lg" to="/products">Explore Products<ArrowRight size={19} aria-hidden /></Link>
-                <WhatsAppButton className="btn btn-ghost btn-lg">Order via WhatsApp</WhatsAppButton>
+                <Link className="btn btn-gold btn-lg" to={shop ? '/products' : '/#services'}>{shop ? 'Explore Products' : 'What we offer'}<ArrowRight size={19} aria-hidden /></Link>
+                <WhatsAppButton className="btn btn-ghost btn-lg">{shop ? 'Order via WhatsApp' : 'Chat on WhatsApp'}</WhatsAppButton>
               </div>
             </m.div>
           </div>
@@ -104,7 +105,7 @@ export default function Hero() {
                 <Turntable />
               </m.div>
               <ul className="hero-chips">
-                <li><MessageCircle size={20} aria-hidden /><span><strong>Order on WhatsApp</strong>Send your list</span></li>
+                <li><MessageCircle size={20} aria-hidden /><span><strong>{shop ? 'Order on WhatsApp' : 'WhatsApp us'}</strong>{shop ? 'Send your list' : 'Ask us anything'}</span></li>
                 <li><MapPin size={20} aria-hidden /><a href={mapsLink} target="_blank" rel="noopener noreferrer"><strong>Visit the shop</strong>{site.address.street}</a></li>
                 <li><Phone size={20} aria-hidden /><a href={`tel:${site.phone}`}><strong>Call us</strong>{site.phoneDisplay}</a></li>
               </ul>
@@ -112,7 +113,7 @@ export default function Hero() {
           )}
         </div>
       </section>
-      <div className="wrap hero-after"><Finder /><Stats /></div>
+      <div className={shop ? 'wrap hero-after' : 'wrap hero-after plain'}>{shop && <Finder />}<Stats /></div>
     </>
   );
 }

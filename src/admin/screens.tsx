@@ -22,17 +22,40 @@ function useContent() {
   return { ...mergeDocs(bundled, docs), saved: docs.filter((d) => d.kind === 'product').map((d) => d.data as Product), allBrands: mergeDocs(bundled, docs.map((d) => (d.kind === 'brand' ? { ...d, data: { ...d.data, hidden: false } } : d))).brands, docs };
 }
 
+/** The online shop switch. It saves at once, keeping every other setting. */
+function ShopSwitch({ on }: { on: boolean }) {
+  const { docs, save } = useAdmin();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const change = async (next: boolean) => {
+    if (busy || !window.confirm(next ? 'Turn the online shop ON?\n\nProducts, search and the inquiry list will show on the website.' : 'Turn the online shop OFF?\n\nThe website will show only your business page. Your products stay saved.')) return;
+    setBusy(true); setError('');
+    const current = docs.find((d) => d.kind === 'settings')?.data;
+    try { await save({ kind: 'settings', id: SETTINGS_ID, data: { ...current, ecommerce: next } }, next ? 'Online shop is on' : 'Online shop is off'); }
+    catch (e) { setError((e as Error).message); }
+    setBusy(false);
+  };
+  return (
+    <>
+      <Toggle label="Online shop (e-commerce)" hint={on ? 'ON: products, search, inquiry list and WhatsApp orders.' : 'OFF: the website is a business landing page.'} checked={on} onChange={change} />
+      {error && <p role="alert" className="a-error">{error}</p>}
+    </>
+  );
+}
+
 export function Home() {
-  const { saved, reviews } = useContent();
+  const { saved, reviews, site } = useContent();
+  const shop = site.ecommerce !== false;
   const install = useInstall();
   const standalone = window.matchMedia('(display-mode: standalone)').matches;
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
   const stats = [['Products', saved.length, 'products'], ['Out of stock', saved.filter((p) => p.availability === 'out-of-stock').length, 'products'], ['Hidden', saved.filter((p) => p.published === false).length, 'products'], ['Reviews', reviews.length, 'reviews']] as const;
   return (
     <div className="a-body">
+      <ShopSwitch on={shop} />
       <ul className="a-stats">{stats.map(([label, n, to]) => <li key={label}><Link to={`/admin/${to}`}><strong>{n}</strong>{label}</Link></li>)}</ul>
       <Link className="a-btn primary" to="/admin/products?edit=new"><Plus size={20} aria-hidden />Add product</Link>
-      {!saved.length && <p className="a-note">The website is showing sample products. They disappear when you save your first real product.</p>}
+      {shop && !saved.length && <p className="a-note">The website is showing sample products. They disappear when you save your first real product.</p>}
       {!standalone && (
         <section className="a-card"><h2>Install this app</h2>
           {install ? <><p>Add Elite Admin to your home screen.</p><button type="button" className="a-btn dark" onClick={install}><Download size={18} aria-hidden />Install app</button></>
@@ -245,6 +268,7 @@ export function Settings({ onSignOut }: { onSignOut?: () => void }) {
       required(count == null || (Number.isInteger(count) && count > 0), 'Review count must be a whole number.');
       const digits = f.phone.replace(/[^\d+]/g, '');
       const data: Partial<Site> = {
+        ecommerce: s.ecommerce, // switched on the Home screen
         heroLines: [f.line1.trim(), f.line2.trim()].filter(Boolean), heroText: f.heroText.trim(), heroImages, stats: stats.map((x) => ({ value: x![0], label: x![1] })),
         google: { reviewUrl: webAddress(f.reviewUrl, 'Google review link'), rating, count }, announcements: lines(f.announcements),
         whatsapp, phoneDisplay: f.phone.trim(), phone: digits.startsWith('0') ? `+94${digits.slice(1)}` : digits, email: f.email.trim(),

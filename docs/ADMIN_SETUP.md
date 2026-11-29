@@ -35,6 +35,8 @@ Apram oru thadava redeploy pannunga (Deploys > Trigger deploy).
 
 ## Eppadi velai seiyudhu
 
+- Home screen-la "Online shop (e-commerce)" switch irukku. ON: products, search, inquiry list ellam. OFF: business landing page mattum. Products azhiyaadhu.
+- Database connect pannaama (demo mode) switch maathina andha phone la mattum thaan maarum. Ellaarukkum maaranumna database connect pannunga, illaina `src/data/site.json` la `"ecommerce": false` pottu push pannunga.
 - Save pannina udane website la theriyum (page-a refresh pannunga). Deploy thevai illa.
 - Mudhal real product save pannina udane sample products ellam maraiyum.
 - Demo mode la pottadhu database ku thaanaa pogaadhu. Connect pannina apram products podunga.

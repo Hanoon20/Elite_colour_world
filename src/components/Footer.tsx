@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { Clock, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { mapsLink, site, useCatalog } from '../data/catalog.tsx';
+import { mapsLink, shopOn, site, useCatalog } from '../data/catalog.tsx';
+import { useSections } from './Header.tsx';
 import { generalMessage, waLink } from '../lib/whatsapp.ts';
 
 export function ContactList() {
@@ -17,6 +18,8 @@ export function ContactList() {
 
 export function Footer() {
   const { categories, brands } = useCatalog();
+  const sections = useSections(), shop = shopOn();
+  const explore = shop ? ([['/', 'Home'], ['/products', 'All products'], ['/brands', 'Brands'], ['/offers', 'Offers'], ['/about', 'About us'], ['/contact', 'Contact']] as [string, string][]) : sections.map((s) => [s.to, s.label] as [string, string]);
   const social = [['Facebook', site.facebook], ['Instagram', site.instagram]].filter(([, url]) => url);
   return (
     <footer className="footer">
@@ -26,8 +29,9 @@ export function Footer() {
           <p>Hardware, paints, tools and building supplies on Mannar Road, Puttalam.</p>
           {social.length > 0 && <ul className="social">{social.map(([n, url]) => <li key={n}><a href={url} target="_blank" rel="noopener noreferrer">{n}</a></li>)}</ul>}
         </div>
-        <nav aria-label="Product categories"><h2>Categories</h2><ul>{categories.map((c) => <li key={c.slug}><Link to={`/categories/${c.slug}`}>{c.name}</Link></li>)}</ul></nav>
-        <nav aria-label="Footer"><h2>Explore</h2><ul>{[['/', 'Home'], ['/products', 'All products'], ['/brands', 'Brands'], ['/offers', 'Offers'], ['/about', 'About us'], ['/contact', 'Contact']].map(([to, l]) => <li key={to}><Link to={to}>{l}</Link></li>)}</ul></nav>
+        {shop ? <nav aria-label="Product categories"><h2>Categories</h2><ul>{categories.map((c) => <li key={c.slug}><Link to={`/categories/${c.slug}`}>{c.name}</Link></li>)}</ul></nav>
+          : <div><h2>What we offer</h2><ul>{categories.map((c) => <li key={c.slug}>{c.name}</li>)}</ul></div>}
+        <nav aria-label="Footer"><h2>Explore</h2><ul>{explore.map(([to, l]) => <li key={to}><Link to={to}>{l}</Link></li>)}</ul></nav>
         <div><h2>Visit or message us</h2><ContactList /></div>
       </div>
       <div className="wrap footer-base">
