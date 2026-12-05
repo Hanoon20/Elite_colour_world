@@ -156,8 +156,7 @@ dialog::backdrop { background: rgba(2,4,8,.75); backdrop-filter: blur(4px); }
   .footer { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
 }
 
-/* light mode: the gold logo sits on a navy plate cut to the same slant as the buttons; the announcement turns gold */
-:root[data-theme='light'] .logo { padding: 6px 22px; background: #070a10; clip-path: var(--slant); }
-@media (max-width: 640px) { :root[data-theme='light'] .logo { padding: 6px 16px; } }
+/* light mode: the logo sits straight on the page, its gold deepened so it reads on white; the announcement turns gold */
+:root[data-theme='light'] .logo img { filter: brightness(.8) saturate(1.3) drop-shadow(0 1px 1px rgba(13, 20, 35, .22)); }
 :root[data-theme='light'] .announce { background: var(--gold); border-bottom: 0; color: var(--on-gold); }
 
