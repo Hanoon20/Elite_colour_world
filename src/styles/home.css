@@ -135,12 +135,11 @@
 
 /* brands */
 .brand-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 230px), 1fr)); gap: 10px; }
-.brand-wall a { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 6px; height: 100%; min-height: 130px; padding: 20px 22px; border: 1px solid var(--edge); border-radius: 12px; background: var(--surface); transition: background .3s, color .3s, border-color .3s; }
-.brand-ask > svg:first-child { display: none; }
+.brand-wall a, .brand-wall .brand-static { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 6px; height: 100%; min-height: 130px; padding: 20px 22px; border: 1px solid var(--edge); border-radius: 12px; background: var(--surface); transition: background .3s, color .3s, border-color .3s; }
 .brand-wall strong { font-size: 2.1rem; font-style: italic; font-weight: 900; font-stretch: 70%; text-transform: uppercase; line-height: 1.1; overflow-wrap: anywhere; }
 .brand-wall span { display: inline-flex; align-items: center; gap: 5px; font-size: .82rem; color: var(--soft); }
 .brand-wall a:hover { background: var(--gold); border-color: var(--gold); color: var(--on-gold); } .brand-wall a:hover span { color: var(--on-gold); }
-.brand-wall .has-logo a { background: #fff; color: #171717; } .brand-wall .has-logo span, .brand-wall .has-logo a:hover span { color: #555; } .brand-wall .has-logo a:hover { border-color: var(--gold); }
+.brand-wall .has-logo a, .brand-wall .has-logo .brand-static { background: #fff; color: #171717; } .brand-wall .has-logo span, .brand-wall .has-logo a:hover span { color: #555; } .brand-wall .has-logo a:hover { border-color: var(--gold); }
 .brand-logo { height: 56px; width: auto; max-width: 100%; object-fit: contain; margin-bottom: 6px; }
 
 /* project ideas */
@@ -189,3 +188,23 @@
 .contact-list a span { display: block; text-decoration: underline; font-size: .8rem; }
 .footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-block: 20px; border-top: 1px solid var(--edge); font-size: .78rem; } .footer-base p { margin: 0; }
 @media (max-width: 899px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 18px; padding-block: 40px 28px; } .footer-brand, .footer-grid > div:last-child { grid-column: 1 / -1; } }
+
+/* WhatsApp channel (last section) */
+.channel { background: var(--bg); padding-block: 0 clamp(36px, 5vw, 72px); }
+.channel .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: stretch; overflow: hidden; border-radius: 16px; color: #fff; background: radial-gradient(circle at 92% 12%, rgba(255,255,255,.14), transparent 38%), linear-gradient(120deg, #064e2b, #0f7c44 58%, #118a4a); box-shadow: 0 24px 50px -28px rgba(17, 138, 74, .8); }
+.channel-photo { position: relative; margin: 0; min-height: 340px; clip-path: polygon(0 0, 100% 0, calc(100% - 44px) 100%, 0 100%); }
+.channel-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.channel-photo figcaption { position: absolute; left: 14px; bottom: 14px; max-width: calc(100% - 70px); padding: 6px 12px; border-radius: 4px; background: rgba(7, 10, 16, .8); color: #fff; font-size: .78rem; font-weight: 700; backdrop-filter: blur(6px); }
+.channel-text { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 14px; padding: clamp(24px, 3.4vw, 48px) clamp(20px, 3.4vw, 48px) clamp(24px, 3.4vw, 48px) 8px; }
+.channel-tag { display: inline-flex; align-items: center; gap: 8px; margin: 0; color: var(--gold-hi); font-size: .82rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.channel h2 { font-size: clamp(1.9rem, 3.4vw, 3rem); }
+.channel-lead { margin: 0; max-width: 50ch; color: rgba(255,255,255,.93); }
+.channel ul { display: grid; gap: 8px; }
+.channel li { display: flex; align-items: center; gap: 10px; font-weight: 700; } .channel li svg { flex: none; color: var(--gold-hi); }
+.channel small { color: rgba(255,255,255,.85); font-size: .82rem; }
+@media (max-width: 900px) {
+  .channel .wrap { grid-template-columns: minmax(0, 1fr); }
+  .channel-photo { min-height: 0; aspect-ratio: 4 / 3; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), 0 100%); }
+  .channel-photo figcaption { bottom: 34px; }
+  .channel-text { padding: 20px 20px 28px; } .channel .btn { align-self: stretch; }
+}

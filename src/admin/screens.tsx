@@ -249,7 +249,7 @@ export function Settings({ onSignOut }: { onSignOut?: () => void }) {
     line1: s.heroLines[0] ?? '', line2: s.heroLines[1] ?? '', heroText: s.heroText, stats: s.stats.map((x) => `${x.value}: ${x.label}`).join('\n'),
     reviewUrl: s.google.reviewUrl, rating: s.google.rating?.toString() ?? '', count: s.google.count?.toString() ?? '',
     announcements: s.announcements.join('\n'), whatsapp: s.whatsapp, phone: s.phoneDisplay, email: s.email, street: s.address.street, city: s.address.city, mapsUrl: s.mapsUrl,
-    hours: s.hours.map((h) => `${h.days}: ${h.time}`).join('\n'), facebook: s.facebook, instagram: s.instagram,
+    hours: s.hours.map((h) => `${h.days}: ${h.time}`).join('\n'), whatsappChannel: s.whatsappChannel ?? '', facebook: s.facebook, instagram: s.instagram,
     offerTitle: s.promotion.title, offerText: s.promotion.text, offerCta: s.promotion.cta,
   }));
   const [heroImages, setHeroImages] = useState(s.heroImages);
@@ -273,7 +273,7 @@ export function Settings({ onSignOut }: { onSignOut?: () => void }) {
         google: { reviewUrl: webAddress(f.reviewUrl, 'Google review link'), rating, count }, announcements: lines(f.announcements),
         whatsapp, phoneDisplay: f.phone.trim(), phone: digits.startsWith('0') ? `+94${digits.slice(1)}` : digits, email: f.email.trim(),
         address: { ...s.address, street: f.street.trim(), city: f.city.trim() }, mapsUrl: webAddress(f.mapsUrl, 'Map link'),
-        hours: hours.map((x) => ({ days: x![0], time: x![1] })), facebook: webAddress(f.facebook, 'Facebook link'), instagram: webAddress(f.instagram, 'Instagram link'),
+        hours: hours.map((x) => ({ days: x![0], time: x![1] })), whatsappChannel: webAddress(f.whatsappChannel, 'WhatsApp channel link'), facebook: webAddress(f.facebook, 'Facebook link'), instagram: webAddress(f.instagram, 'Instagram link'),
         promotion: { ...s.promotion, enabled: offerOn, title: f.offerTitle.trim(), text: f.offerText.trim(), cta: f.offerCta.trim() || s.promotion.cta },
       };
       await save({ kind: 'settings', id: SETTINGS_ID, data }, 'Settings saved');
@@ -296,6 +296,7 @@ export function Settings({ onSignOut }: { onSignOut?: () => void }) {
       <Field label="Town"><input {...bind('city')} /></Field>
       <Field label="Google Maps link"><input {...bind('mapsUrl')} type="url" /></Field>
       <Field label="Opening hours" hint="One per line, like Sunday: Closed"><textarea {...bind('hours')} rows={3} /></Field>
+      <Field label="WhatsApp channel link" hint="Visitors can tap it to join your channel. Leave empty to hide the section."><input {...bind('whatsappChannel')} type="url" /></Field>
       <Field label="Facebook link"><input {...bind('facebook')} type="url" /></Field>
       <Field label="Instagram link"><input {...bind('instagram')} type="url" /></Field>
       <h2>Messages and offers</h2>

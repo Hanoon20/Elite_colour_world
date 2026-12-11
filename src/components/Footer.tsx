@@ -20,7 +20,7 @@ export function Footer() {
   const { categories, brands } = useCatalog();
   const sections = useSections(), shop = shopOn();
   const explore = shop ? ([['/', 'Home'], ['/products', 'All products'], ['/brands', 'Brands'], ['/offers', 'Offers'], ['/about', 'About us'], ['/contact', 'Contact']] as [string, string][]) : sections.map((s) => [s.to, s.label] as [string, string]);
-  const social = [['Facebook', site.facebook], ['Instagram', site.instagram]].filter(([, url]) => url);
+  const social = [['WhatsApp channel', site.whatsappChannel], ['Facebook', site.facebook], ['Instagram', site.instagram]].filter(([, url]) => url);
   return (
     <footer className="footer">
       <div className="wrap footer-grid">

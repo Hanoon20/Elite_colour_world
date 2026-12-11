@@ -28,7 +28,7 @@ export interface Site {
   name: string; tagline: string; description: string; siteUrl: string;
   whatsapp: string; phone: string; phoneDisplay: string; email: string;
   address: { street: string; city: string; country: string; countryCode: string };
-  mapsUrl: string; facebook: string; instagram: string;
+  mapsUrl: string; whatsappChannel: string; facebook: string; instagram: string;
   hours: { days: string; time: string }[]; announcements: string[];
   heroLines: string[]; heroText: string; heroImages: string[];
   stats: { value: string; label: string }[];
