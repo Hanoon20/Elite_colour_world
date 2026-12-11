@@ -2,7 +2,7 @@
  {
   "slug": "power-tools",
   "name": "Power Tools",
-  "image": "/images/categories/power-tools.webp",
+  "image": "/images/categories/power-tools-2.webp",
   "summary": "Drills, grinders and saws for faster work.",
   "keywords": [
    "drill",
@@ -15,7 +15,7 @@
  {
   "slug": "hand-tools",
   "name": "Hand Tools",
-  "image": "/images/categories/hand-tools.webp",
+  "image": "/images/categories/hand-tools-2.webp",
   "summary": "Hammers, spanners, tapes and everyday essentials.",
   "keywords": [
    "hammer",
