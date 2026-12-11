@@ -1,7 +1,7 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { Link } from 'react-router';
 import { AnimatePresence, m } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Percent, Star } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, MessageCircle, Percent, Star } from 'lucide-react';
 import { mapsLink, shopOn, site, useCatalog } from '../data/catalog.tsx';
 import { brandSlug, sortProducts } from '../lib/catalog.ts';
 import { productMessage, waLink } from '../lib/whatsapp.ts';
@@ -255,6 +255,32 @@ export function CtaBand() {
         <div className="cta-art" aria-hidden><img src="/images/hero/grinder.webp" alt="" width={700} height={700} loading="lazy" /></div>
         <Reveal className="cta-text"><h2>Need the Right Product for Your Project?</h2><p>Our team is ready to help you find the right tools and hardware.</p></Reveal>
         <WhatsAppButton className="btn btn-white btn-lg">Chat with Elite on WhatsApp</WhatsAppButton>
+      </div>
+    </section>
+  );
+}
+
+/** Last section of the home page: the shop front photo and a button to join the WhatsApp channel. Hidden when no channel link is set. */
+export function ChannelBand() {
+  const url = site.whatsappChannel;
+  if (!url) return null;
+  return (
+    <section className="channel" aria-labelledby="channel-title">
+      <div className="wrap">
+        <figure className="channel-photo">
+          <img src="/images/shop/storefront.webp" alt="The Elite Colour World shop front on Mannar Road, Puttalam, lit up at night" width={1200} height={900} loading="lazy" decoding="async" />
+          <figcaption>Visit us: {site.address.street}, {site.address.city}</figcaption>
+        </figure>
+        <Reveal className="channel-text">
+          <p className="channel-tag"><MessageCircle size={18} aria-hidden />WhatsApp channel</p>
+          <h2 id="channel-title">Join the Elite WhatsApp Channel</h2>
+          <p className="channel-lead">Get the latest updates from Elite Colour World straight on your phone. Tap the button below to follow our channel.</p>
+          <ul>
+            {['New products and stock updates', 'Offers and special deals', 'News from the shop'].map((t) => <li key={t}><Check size={18} aria-hidden />{t}</li>)}
+          </ul>
+          <a className="btn btn-wa btn-lg" href={url} target="_blank" rel="noopener noreferrer"><MessageCircle size={19} aria-hidden />Join our WhatsApp channel</a>
+          <small>Free to join. You can leave any time.</small>
+        </Reveal>
       </div>
     </section>
   );
