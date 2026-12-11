@@ -84,9 +84,8 @@ export function BrandWall({ brands }: { brands: Brand[] }) {
   return (
     <ul className="brand-wall">{brands.map((b) => {
       const n = shopOn() ? products.filter((p) => brandSlug(p.brand) === b.slug).length : 0;
-      const body = <>{b.logo ? <img className="brand-logo" src={b.logo} alt={b.name} loading="lazy" /> : <strong>{b.name}</strong>}<span>{n ? `View ${n} product${n > 1 ? 's' : ''}` : 'Ask about availability'}<ArrowUpRight size={16} aria-hidden /></span></>;
-      return <li key={b.slug} className={b.logo ? 'has-logo' : undefined}>{n ? <Link to={`/products?brand=${b.slug}`}>{body}</Link>
-        : <WhatsAppButton className="brand-ask" message={`Hello Elite Colour World,\n\nWhich ${b.name} products do you have available?\n\nThank you.`}>{body}</WhatsAppButton>}</li>;
+      const body = <>{b.logo ? <img className="brand-logo" src={b.logo} alt={b.name} loading="lazy" /> : <strong>{b.name}</strong>}{n > 0 && <span>{`View ${n} product${n > 1 ? 's' : ''}`}<ArrowUpRight size={16} aria-hidden /></span>}</>;
+      return <li key={b.slug} className={b.logo ? 'has-logo' : undefined}>{n ? <Link to={`/products?brand=${b.slug}`}>{body}</Link> : <div className="brand-static">{body}</div>}</li>;
     })}</ul>
   );
 }
@@ -278,7 +277,7 @@ export function ChannelBand() {
           <ul>
             {['New products and stock updates', 'Offers and special deals', 'News from the shop'].map((t) => <li key={t}><Check size={18} aria-hidden />{t}</li>)}
           </ul>
-          <a className="btn btn-wa btn-lg" href={url} target="_blank" rel="noopener noreferrer"><MessageCircle size={19} aria-hidden />Join our WhatsApp channel</a>
+          <a className="btn btn-gold btn-lg" href={url} target="_blank" rel="noopener noreferrer"><MessageCircle size={19} aria-hidden />Join our WhatsApp channel</a>
           <small>Free to join. You can leave any time.</small>
         </Reveal>
       </div>
