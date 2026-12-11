@@ -80,17 +80,19 @@
   ]
  },
  {
-  "slug": "automotive-paints-accessories",
-  "name": "Automotive Paints & Accessories",
-  "image": "/images/categories/automotive.webp",
-  "summary": "Spray equipment and vehicle refinishing supplies.",
+  "slug": "agriculture-water-pump-equipment",
+  "name": "Agriculture & Water Pump Equipment",
+  "image": "/images/categories/agriculture.webp",
+  "summary": "Water pumps, sprayers, hoses and farm equipment.",
   "keywords": [
-   "car",
-   "vehicle",
-   "spray",
-   "gun",
-   "auto",
-   "paint"
+   "pump",
+   "water",
+   "motor",
+   "sprayer",
+   "hose",
+   "irrigation",
+   "agriculture",
+   "farm"
   ]
  },
  {
