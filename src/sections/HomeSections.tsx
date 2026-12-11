@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { Link } from 'react-router';
 import { AnimatePresence, m } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, MessageCircle, Percent, Star } from 'lucide-react';
@@ -79,14 +79,41 @@ export function BestSellers() {
   );
 }
 
-export function BrandWall({ brands }: { brands: Brand[] }) {
+function BrandTile({ b, n, hidden }: { b: Brand; n: number; hidden?: boolean }) {
+  const body = <>{b.logo ? <img className="brand-logo" src={b.logo} alt={hidden ? '' : b.name} loading="lazy" /> : <strong>{b.name}</strong>}{n > 0 && <span>{`View ${n} product${n > 1 ? 's' : ''}`}<ArrowUpRight size={16} aria-hidden /></span>}</>;
+  return n ? <Link to={`/products?brand=${b.slug}`} tabIndex={hidden ? -1 : undefined}>{body}</Link> : <div className="brand-static">{body}</div>;
+}
+
+const useBrandCount = () => {
   const { products } = useCatalog();
+  return (b: Brand) => (shopOn() ? products.filter((p) => brandSlug(p.brand) === b.slug).length : 0);
+};
+
+export function BrandWall({ brands }: { brands: Brand[] }) {
+  const count = useBrandCount();
+  return <ul className="brand-wall">{brands.map((b) => <li key={b.slug} className={b.logo ? 'has-logo' : undefined}><BrandTile b={b} n={count(b)} /></li>)}</ul>;
+}
+
+/** Brands sliding sideways in two rows (the second row moves the other way). Stops on hover; still when the visitor prefers less motion. */
+export function BrandSlider({ brands }: { brands: Brand[] }) {
+  const count = useBrandCount();
+  const rows = [brands.filter((_, i) => i % 2 === 0), brands.filter((_, i) => i % 2 === 1)].filter((r) => r.length);
   return (
-    <ul className="brand-wall">{brands.map((b) => {
-      const n = shopOn() ? products.filter((p) => brandSlug(p.brand) === b.slug).length : 0;
-      const body = <>{b.logo ? <img className="brand-logo" src={b.logo} alt={b.name} loading="lazy" /> : <strong>{b.name}</strong>}{n > 0 && <span>{`View ${n} product${n > 1 ? 's' : ''}`}<ArrowUpRight size={16} aria-hidden /></span>}</>;
-      return <li key={b.slug} className={b.logo ? 'has-logo' : undefined}>{n ? <Link to={`/products?brand=${b.slug}`}>{body}</Link> : <div className="brand-static">{body}</div>}</li>;
-    })}</ul>
+    <div className="brand-slider">
+      {rows.map((row, r) => {
+        const base = Array.from({ length: Math.ceil(6 / row.length) }, () => row).flat();
+        return (
+          <div className={`marquee${r % 2 ? ' rev' : ''}`} key={r} style={{ '--dur': `${base.length * 5}s` } as CSSProperties}>
+            <ul className="marquee-track">
+              {[false, true].flatMap((copy) => base.map((b, i) => {
+                const hidden = copy || i >= row.length;
+                return <li key={`${copy}-${i}`} aria-hidden={hidden || undefined} className={b.logo ? 'has-logo' : undefined}><BrandTile b={b} n={count(b)} hidden={hidden} /></li>;
+              }))}
+            </ul>
+          </div>
+        );
+      })}
+    </div>
   );
 }
 
@@ -100,8 +127,8 @@ export function Brands() {
         <SectionHead title={partners.length ? 'Brands we collaborate with' : 'Brands you can ask for'}
           text={partners.length ? 'Ask us what is available from each brand today.' : 'Tell us the brand you prefer and we will confirm what is available.'}
           action={shopOn() ? <Link className="btn btn-dark" to="/brands">All brands</Link> : undefined} />
-        <BrandWall brands={partners.length ? partners : others} />
-        {partners.length > 0 && others.length > 0 && <><div className="section-head sub"><h3>More brands you can ask for</h3></div><BrandWall brands={others} /></>}
+        <BrandSlider brands={partners.length ? partners : others} />
+        {partners.length > 0 && others.length > 0 && <><div className="section-head sub"><h3>More brands you can ask for</h3></div><BrandSlider brands={others} /></>}
       </div>
     </section>
   );
@@ -242,18 +269,6 @@ export function AboutBlock() {
           <p><a className="btn btn-dark" href={mapsLink} target="_blank" rel="noopener noreferrer">Get directions</a></p>
         </Reveal>
         <img className="about-photo" src="/images/categories/paints.webp" alt="Paint products illustration" width={1200} height={900} loading="lazy" />
-      </div>
-    </section>
-  );
-}
-
-export function CtaBand() {
-  return (
-    <section className="cta-band">
-      <div className="wrap">
-        <div className="cta-art" aria-hidden><img src="/images/hero/grinder.webp" alt="" width={700} height={700} loading="lazy" /></div>
-        <Reveal className="cta-text"><h2>Need the Right Product for Your Project?</h2><p>Our team is ready to help you find the right tools and hardware.</p></Reveal>
-        <WhatsAppButton className="btn btn-white btn-lg">Chat with Elite on WhatsApp</WhatsAppButton>
       </div>
     </section>
   );

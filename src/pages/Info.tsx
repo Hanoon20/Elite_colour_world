@@ -6,7 +6,7 @@ import { baseUrl, useSeo } from '../lib/useSeo.ts';
 import ProductCard from '../components/ProductCard.tsx';
 import ContactBlock from '../sections/ContactBlock.tsx';
 import { DemoNotice, PageHero, WhatsAppButton } from '../components/ui.tsx';
-import { BrandWall, CtaBand, Promo, WhyElite } from '../sections/HomeSections.tsx';
+import { BrandWall, Promo, WhyElite } from '../sections/HomeSections.tsx';
 
 const useMeta = (path: string) => useSeo(staticMeta(site, baseUrl())[path]);
 
@@ -21,7 +21,6 @@ export function BrandsPage() {
         <div className="section-head"><h2>Brands to ask about</h2></div><BrandWall brands={showcaseBrands} />
         {others.length > 0 && <><div className="section-head sub"><h2>In the online catalogue</h2></div><DemoNotice /><BrandWall brands={others} /></>}
       </div></section>
-      <CtaBand />
     </>
   );
 }
@@ -59,7 +58,6 @@ export function AboutPage() {
         <div><h2>What we cover</h2><ul className="about-list">{categories.map((c) => <li key={c.slug}><Link to={`/categories/${c.slug}`}><strong>{c.name}</strong><span>{c.summary}</span></Link></li>)}</ul></div>
       </div></section>
       <WhyElite />
-      <CtaBand />
     </>
   );
 }
