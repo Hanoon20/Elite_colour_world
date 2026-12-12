@@ -104,7 +104,7 @@ export default function Turntable() {
 
   return (
     <div className={ready ? 'turntable ready' : 'turntable'}>
-      <img src="/images/hero/stage.webp" alt={ready ? '' : 'Cordless drill, paint bucket, spray paint, angle grinder and safety helmet on a turntable'} width={1500} height={1100} fetchPriority="high" />
+      <img src="/images/hero/stage-2.webp" alt={ready ? '' : 'Electric drill, paint bucket, Nippon Pylox and Würth spray paint cans, chainsaw and safety helmet on a turntable'} width={1500} height={1100} fetchPriority="high" />
       <div ref={view} className="turn-view" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onKeyDown={key}
         {...(ready ? { role: 'slider', tabIndex: 0, 'aria-label': 'Turn the 3D view of tools and paint', 'aria-valuemin': 0, 'aria-valuemax': 359, 'aria-valuenow': deg, 'aria-valuetext': `${deg} degrees` } : { 'aria-hidden': true })} />
       {ready && (

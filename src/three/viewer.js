@@ -8,6 +8,7 @@ const START = -.2, LOOK_DOWN = 19 * Math.PI / 180, FOV = 24;
 export function createStage(host, { keep = false, pixels = 1500, shadows = 1024 } = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: keep }); // throws without WebGL
   renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.localClippingEnabled = true;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   const scene = new THREE.Scene(), group = buildStage(), pmrem = new THREE.PMREMGenerator(renderer), room = new RoomEnvironment();
   const env = pmrem.fromScene(room, .03);

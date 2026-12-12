@@ -1,5 +1,6 @@
-// Procedural models for the 3D hero. Artwork only: these are not photos of real stock.
+// Procedural models for the 3D hero. The pail and helmet are artwork only; the two spray cans wear photos of real stock.
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
 const PI = Math.PI;
@@ -36,38 +37,63 @@ let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 21474836
 
 const DISC = 3.9, TOP = .5;
 
+// The two real cans. Their labels are flattened from the shop's own photos (public/images/hero/label-*.webp).
+const loader = new THREE.TextureLoader();
+const [PYLOX, WURTH] = await Promise.all(['pylox', 'wurth'].map((n) => loader.loadAsync(`/images/hero/label-${n}.webp`)));
+// The drill and chainsaw are 3D files supplied by the shop (public/models/*.glb).
+const gltf = new GLTFLoader();
+const [DRILL, SAW] = await Promise.all(['drill', 'chainsaw'].map(async (n) => (await gltf.loadAsync(`/models/${n}.glb`)).scene));
+const LABEL = 2.15; // label height for a can 1 wide
+/** Printed body. \`front\` is where the middle of the front panel sits across the picture (0 to 1). */
+function body(map, front) {
+  map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8; map.wrapS = THREE.RepeatWrapping; map.offset.x = front - .5;
+  return mesh(new THREE.CylinderGeometry(.5, .5, LABEL, 96, 1, true, -PI), std('#ffffff', .34, 0, { map, clearcoat: .5, clearcoatRoughness: .2 }));
+}
+function base(c, map, front) {
+  add(c, body(map, front), 0, .04 + LABEL / 2, 0); add(c, torus(.485, .025, M.steel), 0, .035, 0, PI / 2);
+  add(c, mesh(new THREE.CircleGeometry(.485, 64), M.steel), 0, .03, 0, PI / 2);
+  return .04 + LABEL; // top of the label
+}
+/** Nippon Paint Pylox Lazer: ribbed blue cap. */
+export function pyloxCan() {
+  const c = new THREE.Group(); c.name = 'pylox-lazer';
+  const top = base(c, PYLOX, .2), blue = std('#0a2fae', .28, 0, { clearcoat: .7, clearcoatRoughness: .18 });
+  add(c, cyl(.505, .505, .36, blue, 96), 0, top + .18, 0);
+  const ribbed = new THREE.CylinderGeometry(.488, .496, .46, 288, 1, true), p = ribbed.attributes.position;
+  for (let i = 0; i < p.count; i++) { const k = 1 + .007 * Math.sign(Math.sin(Math.atan2(p.getX(i), p.getZ(i)) * 72)); p.setXYZ(i, p.getX(i) * k, p.getY(i), p.getZ(i) * k); }
+  ribbed.computeVertexNormals();
+  add(c, mesh(ribbed, blue), 0, top + .59, 0);
+  add(c, lathe([[.49, 0], [.475, .035], [.44, .05], [0, .05]], blue), 0, top + .82, 0);
+  return c;
+}
+/** W\u00fcrth paint spray: clear cap over the silver dome and black nozzle. */
+export function wurthCan() {
+  const c = new THREE.Group(); c.name = 'wurth-paint-spray';
+  const top = base(c, WURTH, .227), black = std('#111214', .38);
+  add(c, torus(.485, .028, M.steel), 0, top, 0, PI / 2);
+  add(c, lathe([[.49, 0], [.47, .06], [.4, .14], [.3, .2], [.2, .22], [.2, .27], [.17, .29], [0, .29]], M.steel), 0, top, 0);
+  add(c, torus(.19, .024, M.chrome), 0, top + .275, 0, PI / 2);
+  add(c, cyl(.135, .15, .25, black), 0, top + .41, 0); add(c, box(.22, .12, .3, black, .04), 0, top + .57, .02);
+  add(c, cyl(.028, .028, .02, std('#c4141c', .3)), 0, top + .57, .175, PI / 2);
+  const clear = std('#dfeaf5', .04, 0, { transparent: true, opacity: .17, depthWrite: false, clearcoat: 1, envMapIntensity: 2 });
+  const rim = std('#eef5ff', .1, 0, { transparent: true, opacity: .5, depthWrite: false });
+  const glass = [add(c, lathe([[.512, -.05], [.512, .73], [.49, .77], [0, .775]], clear), 0, top, 0),
+    add(c, torus(.512, .012, rim), 0, top - .04, 0, PI / 2), add(c, torus(.505, .012, rim), 0, top + .735, 0, PI / 2)];
+  for (const o of glass) o.userData.clear = true;
+  return c;
+}
+
 const models = {
-  'cordless-drill'() {
-    const g = new THREE.Group();
-    add(g, ext([['M', -1.45, 1.55], ['Q', -1.72, 2.4, -.95, 2.46], ['L', .75, 2.38], ['Q', 1.1, 2.32, 1.1, 2.02], ['L', 1.1, 1.66], ['Q', 1.04, 1.4, .72, 1.4], ['L', -.05, 1.34], ['L', -1.1, 1.3], ['Q', -1.4, 1.32, -1.45, 1.55]], .6, M.red, .2));
-    add(g, ext([['M', -1.5, 1.58], ['Q', -1.76, 2.34, -1.12, 2.43], ['L', -1.08, 1.34], ['Q', -1.42, 1.36, -1.5, 1.58]], .7, M.rubber, .18));
-    add(g, ext([['M', -1.0, 1.45], ['L', -.18, 1.45], ['Q', -.38, 1.0, -.55, .55], ['L', -.6, .3], ['L', -1.32, .3], ['Q', -1.3, .75, -1.0, 1.45]], .34, M.rubber, .16));
-    add(g, box(1.38, .5, .96, M.dark, .14), -.9, .08, 0); add(g, box(1.42, .08, 1, M.red, .03), -.9, .3, 0); add(g, box(1.2, .14, .86, M.rubber, .05), -.9, -.22, 0);
-    add(g, ext([['M', -.36, 1.36], ['L', -.1, 1.36], ['Q', -.2, 1.15, -.17, .98], ['Q', -.36, .92, -.4, 1.05], ['Z']], .2, M.steel, .05));
-    add(g, ext([['M', -.55, 2.14], ['L', .7, 2.1], ['L', .55, 1.72], ['L', -.72, 1.68], ['Z']], .96, M.dark, .05));
-    add(g, box(.85, .07, 1.02, M.gold, .02), -.05, 1.9, 0, 0, 0, -.03);
-    for (let i = 0; i < 4; i++) add(g, box(.07, .42, 1.02, M.rubber, .02), -1.0 + i * .13, 1.88, 0, 0, 0, -.25);
-    add(g, cyl(.47, .47, .3, M.dark), 1.24, 1.9, 0, 0, 0, PI / 2); add(g, cyl(.41, .41, .3, M.rubber), 1.52, 1.9, 0, 0, 0, PI / 2);
-    for (let i = 0; i < 28; i++) { const a = i / 28 * PI * 2; add(g, box(.24, .05, .055, M.rubber, .02), 1.52, 1.9 + Math.cos(a) * .41, Math.sin(a) * .41, a); }
-    add(g, cyl(.25, .33, .34, M.steel), 1.83, 1.9, 0, 0, 0, -PI / 2); add(g, cyl(.15, .23, .22, M.chrome), 2.1, 1.9, 0, 0, 0, -PI / 2);
-    add(g, cyl(.055, .055, .62, M.steel, 6), 2.5, 1.9, 0, 0, 0, -PI / 2); add(g, cyl(0, .055, .12, M.steel, 6), 2.87, 1.9, 0, 0, 0, -PI / 2);
+  drill: () => {
+    const g = DRILL.clone(true);
+    // it stands on the grip, not on the tip of its cable: the cable runs down into the turntable
+    g.traverse((o) => {
+      if (o.isMesh && o.material.name === 'blue') g.userData.floor = new THREE.Box3().setFromObject(o, true).min.y;
+      if (o.isMesh) { o.material = o.material.clone(); o.material.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, 1, 0), .02 - TOP)]; o.material.clipShadows = true; } // hides the cable under the deck
+    });
     return g;
   },
-  'angle-grinder'() {
-    const g = new THREE.Group();
-    add(g, cyl(.5, .47, 1.7, M.red), -.15, 1.0, 0, 0, 0, -PI / 2);
-    add(g, cyl(.42, .36, .9, M.rubber), -1.43, 1.0, 0, 0, 0, PI / 2); add(g, mesh(new THREE.SphereGeometry(.42, 48, 24), M.rubber), -1.86, 1.0, 0).scale.set(.45, 1, 1);
-    for (let i = 0; i < 5; i++) add(g, torus(.495, .022, M.rubber), -.82 + i * .12, 1.0, 0, 0, PI / 2);
-    add(g, torus(.505, .035, M.gold), .45, 1.0, 0, 0, PI / 2);
-    add(g, box(.8, .92, .96, M.grey, .28), 1.0, .98, 0); add(g, box(.6, .14, .34, M.dark, .06), -.05, 1.52, 0);
-    add(g, cyl(.36, .38, .34, M.grey), 1.02, .44, 0);
-    add(g, mesh(new THREE.CylinderGeometry(1.04, 1.04, .24, 80, 1, true, PI * .75, PI * 1.1), std('#232629', .5, .5, { side: 2 })), 1.02, .24, 0);
-    add(g, mesh(new THREE.RingGeometry(.36, 1.04, 80, 1, PI * .75 - PI / 2, PI * 1.1), std('#232629', .5, .5, { side: 2 })), 1.02, .36, 0, -PI / 2);
-    const disc = canvasTex(512, 512, (x) => { x.fillStyle = '#4a4038'; x.fillRect(0, 0, 512, 512); for (let r = 30; r < 256; r += 7) { x.strokeStyle = r % 14 < 7 ? '#5a4f45' : '#3b332d'; x.lineWidth = 3; x.beginPath(); x.arc(256, 256, r, 0, 7); x.stroke(); } text(x, 'SAMPLE DISC', 34, 400, '#d9a93f', 256); });
-    add(g, cyl(.96, .96, .055, std('#ffffff', .85, .1, { map: disc })), 1.02, .16, 0); add(g, cyl(.22, .22, .1, M.steel), 1.02, .1, 0); add(g, cyl(.09, .09, .14, M.chrome, 6), 1.02, .06, 0);
-    add(g, cyl(.13, .13, .24, M.steel), 1.0, 1.05, .56, PI / 2); add(g, cyl(.2, .17, .95, M.rubber), 1.0, 1.05, 1.12, PI / 2); add(g, torus(.19, .035, M.red), 1.0, 1.05, .78);
-    return g;
-  },
+  chainsaw: () => SAW.clone(true),
   'emulsion-paint'() {
     const g = new THREE.Group();
     add(g, cyl(.97, .86, 1.85, M.white), 0, .925, 0);
@@ -80,11 +106,8 @@ const models = {
   },
   'spray-paint-can'() {
     const g = new THREE.Group();
-    const can = (bg, band, x, z, ry) => { const c = new THREE.Group(); const t = canvasTex(1024, 640, (q, w, h) => { q.fillStyle = bg; q.fillRect(0, 0, w, h); q.fillStyle = band; q.beginPath(); q.moveTo(0, 470); q.lineTo(w, 360); q.lineTo(w, 450); q.lineTo(0, 560); q.fill(); for (const cx of [0, w / 2, w]) { text(q, 'SPRAY', 108, 180, '#fff', cx); text(q, 'PAINT', 108, 285, '#fff', cx); text(q, 'SAMPLE', 42, 608, '#fff', cx, 700); } });
-      add(c, mesh(new THREE.CylinderGeometry(.5, .5, 2.1, 80, 1, true, -PI), std('#ffffff', .26, .45, { map: t, clearcoat: .6 })), 0, 1.1, 0);
-      add(c, torus(.5, .035, M.steel), 0, .06, 0, PI / 2); add(c, torus(.5, .035, M.steel), 0, 2.15, 0, PI / 2);
-      add(c, lathe([[.5, 2.15], [.47, 2.22], [.34, 2.35], [.2, 2.38], [.2, 2.44], [0, 2.44]], M.steel)); add(c, cyl(.09, .12, .18, M.white), 0, 2.52, 0); add(c, cyl(.025, .025, .03, M.rubber), 0, 2.55, .1, PI / 2); add(g, c, x, 0, z, 0, ry); };
-    can('#d98c00', '#12161e', .35, .25, 0); can('#1c2433', '#eda000', -.65, -.45, .3); return g;
+    add(g, pyloxCan(), .46, 0, .3, 0, .17); add(g, wurthCan(), -.66, 0, -.4, 0, .35);
+    return g;
   },
   'safety-helmet'() {
     const g = new THREE.Group();
@@ -110,8 +133,8 @@ const models = {
 
 /** The hero set: tools and paint arranged around a round turntable, so every side has something to see. */
 const ITEMS = [ // model, x, z, turn (degrees), scale
-  ['emulsion-paint', .05, -.35, 0, 1.3], ['cordless-drill', -2.15, 1.7, -26, .74], ['spray-paint-can', 2.4, .9, 2, .98],
-  ['safety-helmet', -1.75, -1.85, -140, .84], ['angle-grinder', 1.15, -2.4, 160, .8],
+  ['emulsion-paint', .05, -.35, 0, 1.3], ['drill', -2.3, 1.25, -24, 9.5], ['spray-paint-can', 2.4, .9, 2, .92],
+  ['safety-helmet', -1.75, -1.85, -140, .84], ['chainsaw', 0, 2.35, -14, 5],
 ];
 export function buildStage() {
   seed = 7;
@@ -119,12 +142,13 @@ export function buildStage() {
   group.add(models.turntable());
   const shadow = canvasTex(256, 256, (x) => { const g = x.createRadialGradient(128, 128, 0, 128, 128, 128); g.addColorStop(0, 'rgba(0,0,0,.6)'); g.addColorStop(.55, 'rgba(0,0,0,.25)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 256, 256); });
   for (const [name, x, z, turn, scale] of ITEMS) {
-    const holder = new THREE.Group(); holder.add(models[name]()); holder.scale.setScalar(scale); holder.rotation.y = turn * PI / 180; holder.updateMatrixWorld(true);
+    const holder = new THREE.Group(), item = models[name](); holder.add(item); holder.scale.setScalar(scale); holder.rotation.y = turn * PI / 180; holder.updateMatrixWorld(true);
     const b = new THREE.Box3().setFromObject(holder, true), c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3());
-    holder.position.set(x - c.x, TOP - b.min.y, z - c.z); group.add(holder);
+    const floor = item.userData.floor === undefined ? b.min.y : item.userData.floor * scale;
+    holder.position.set(x - c.x, TOP - floor, z - c.z); group.add(holder);
     const blob = mesh(new THREE.PlaneGeometry(s.x * 1.12, s.z * 1.4), new THREE.MeshBasicMaterial({ map: shadow, transparent: true, depthWrite: false }));
     blob.userData.flat = true; add(group, blob, x, TOP + .004, z, -PI / 2);
   }
-  group.traverse((o) => { if (o.isMesh && !o.userData.flat) { o.castShadow = true; o.receiveShadow = true; } });
+  group.traverse((o) => { if (o.isMesh && !o.userData.flat) { o.castShadow = !o.userData.clear; o.receiveShadow = !o.userData.clear; } });
   return group;
 }

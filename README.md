@@ -68,7 +68,7 @@ automatically. For drag-and-drop or a custom domain, set `siteUrl` in `site.json
 
 ## Images
 
-Current product and category images are 3D renders made for this demo. They are not photos of real stock. The hero shows a 360° 3D turntable (`src/three/`, still picture `public/images/hero/stage.webp` as fallback) until real photos are uploaded in the admin app.
+Current product and category images are 3D renders made for this demo. They are not photos of real stock, except the two spray cans in the hero, whose labels come from the shop's own photos. The hero drill and chainsaw are 3D files supplied by the shop (`public/models/`). The hero shows a 360° 3D turntable (`src/three/`, still picture `public/images/hero/stage-2.webp` as fallback) until real photos are uploaded in the admin app.
 
 ## Icon credits
 
