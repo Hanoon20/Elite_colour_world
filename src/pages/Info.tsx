@@ -47,7 +47,7 @@ export function AboutPage() {
   const { categories } = useCatalog();
   return (
     <>
-      <PageHero title="About Elite Colour World" text={`A hardware, paint and tool store on ${site.address.street}, ${site.address.city}.`} crumbs={[['About us']]} image="/images/categories/paints.webp" />
+      <PageHero title="About Elite Colour World" text={`A hardware, paint and tool store on ${site.address.street}, ${site.address.city}.`} crumbs={[['About us']]} image="/images/categories/paints-2.webp" />
       <section className="section white"><div className="wrap about">
         <div>
           <h2>Everything for the job in hand</h2>

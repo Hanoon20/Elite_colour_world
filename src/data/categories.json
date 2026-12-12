@@ -28,7 +28,7 @@
  {
   "slug": "paints-painting-accessories",
   "name": "Paints & Painting Accessories",
-  "image": "/images/categories/paints.webp",
+  "image": "/images/categories/paints-2.webp",
   "summary": "Wall paints, rollers, brushes and finishing supplies.",
   "keywords": [
    "paint",
@@ -41,7 +41,7 @@
  {
   "slug": "electrical-lighting",
   "name": "Electrical & Lighting",
-  "image": "/images/categories/electrical.webp",
+  "image": "/images/categories/electrical-2.webp",
   "summary": "Bulbs, sockets, switches and wiring accessories.",
   "keywords": [
    "bulb",
@@ -55,7 +55,7 @@
  {
   "slug": "plumbing-sanitary",
   "name": "Plumbing & Sanitary",
-  "image": "/images/categories/plumbing.webp",
+  "image": "/images/categories/plumbing-2.webp",
   "summary": "Taps, pipes, fittings and bathroom hardware.",
   "keywords": [
    "tap",
@@ -69,7 +69,7 @@
  {
   "slug": "aluminium-building-materials",
   "name": "Aluminium & Building Materials",
-  "image": "/images/categories/building.webp",
+  "image": "/images/categories/building-2.webp",
   "summary": "Profiles, cement and materials for construction.",
   "keywords": [
    "aluminium",
@@ -82,7 +82,7 @@
  {
   "slug": "agriculture-water-pump-equipment",
   "name": "Agriculture & Water Pump Equipment",
-  "image": "/images/categories/agriculture.webp",
+  "image": "/images/categories/agriculture-2.webp",
   "summary": "Water pumps, sprayers, hoses and farm equipment.",
   "keywords": [
    "pump",
@@ -98,7 +98,7 @@
  {
   "slug": "general-hardware",
   "name": "General Hardware",
-  "image": "/images/categories/hardware.webp",
+  "image": "/images/categories/hardware-2.webp",
   "summary": "Locks, storage, safety gear and fixings.",
   "keywords": [
    "lock",

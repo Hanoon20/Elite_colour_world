@@ -268,7 +268,7 @@ export function AboutBlock() {
           <p>Visit the store, call us or send a WhatsApp message. We confirm what is available and talk through the details with you.</p>
           <p><a className="btn btn-dark" href={mapsLink} target="_blank" rel="noopener noreferrer">Get directions</a></p>
         </Reveal>
-        <img className="about-photo" src="/images/categories/paints.webp" alt="Paint products illustration" width={1200} height={900} loading="lazy" />
+        <img className="about-photo" src="/images/categories/paints-2.webp" alt="Paint products illustration" width={1200} height={900} loading="lazy" />
       </div>
     </section>
   );
