@@ -1,6 +1,7 @@
 import { useEffect, useState, type KeyboardEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { House, LayoutGrid, ListChecks, Mail, MessageCircle, Phone, Search, Trash2, X } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon.tsx';
 import { shopOn, useCatalog, site } from '../data/catalog.tsx';
 import { useStore } from '../context/store.tsx';
 import { searchProducts } from '../lib/catalog.ts';
@@ -120,7 +121,7 @@ export function Overlays() {
         <Dialog open={panel === 'list'} onClose={close} className="drawer" label="Inquiry list"><InquiryList /></Dialog>
         <div className="toast" role="status">{toast && <p>{toast}<button type="button" onClick={() => open('list')}>View list</button></p>}</div>
       </>}
-      <aside aria-label="WhatsApp chat"><WhatsAppButton className="fab" label="Chat with us on WhatsApp"><span className="sr-only">WhatsApp</span></WhatsAppButton></aside>
+      <aside aria-label="WhatsApp chat"><WhatsAppButton className="fab" icon={<WhatsAppIcon size={34} />} label="Chat with us on WhatsApp"><span className="sr-only">WhatsApp</span></WhatsAppButton></aside>
       <nav className="mobile-bar" aria-label="Quick actions">
         <Link to="/" aria-current={here(pathname === '/' && (shop || !hash))}><House size={21} aria-hidden />Home</Link>
         {shop ? <>
@@ -132,7 +133,7 @@ export function Overlays() {
           <Link to="/#contact" aria-current={here(hash === '#contact')}><Mail size={21} aria-hidden />Contact</Link>
           <a href={`tel:${site.phone}`}><Phone size={21} aria-hidden />Call</a>
         </>}
-        <a className="wa" href={waLink(site.whatsapp, generalMessage)} target="_blank" rel="noopener noreferrer"><MessageCircle size={21} aria-hidden />WhatsApp</a>
+        <a className="wa" href={waLink(site.whatsapp, generalMessage)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />WhatsApp</a>
       </nav>
     </>
   );

@@ -7,11 +7,11 @@ import { availabilityLabel, effectivePrice, formatPrice, hasOffer } from '../lib
 import { generalMessage, waLink } from '../lib/whatsapp.ts';
 import { site, useCatalog } from '../data/catalog.tsx';
 
-export function WhatsAppButton({ message = generalMessage, children = 'Order via WhatsApp', className = 'btn btn-wa', label }: { message?: string | (() => string); children?: ReactNode; className?: string; label?: string }) {
+export function WhatsAppButton({ message = generalMessage, children = 'Order via WhatsApp', className = 'btn btn-wa', label, icon }: { message?: string | (() => string); children?: ReactNode; className?: string; label?: string; icon?: ReactNode }) {
   const text = typeof message === 'function' ? message() : message;
   return (
     <a className={className} href={waLink(site.whatsapp, text)} target="_blank" rel="noopener noreferrer" aria-label={label}>
-      <MessageCircle size={19} aria-hidden />{children}
+      {icon ?? <MessageCircle size={19} aria-hidden />}{children}
     </a>
   );
 }
